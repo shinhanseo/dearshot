@@ -217,9 +217,10 @@ docker compose exec api npm run db:migrate
 필요한 인증·AI 환경 설정을 채운 뒤, 촬영 템플릿을 등록합니다. `db:seed`의 개발용 fixture와 실제 구도 세트는 별도입니다.
 
 ```bash
-for catalog in waterfront cafe green-space urban-street places-expansion; do
+for catalog in waterfront cafe green-space urban-street expansion places-expansion; do
   docker compose exec -T api npm run catalog:import -- "catalog/${catalog}-v1.json"
 done
+docker compose exec -T api npm run catalog:import -- catalog/guides-v2.json
 ```
 
 **Android 빌드**

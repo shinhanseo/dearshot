@@ -39,3 +39,22 @@ Rebuild: `node catalog/build-expansion-assets.mjs` from `backend`. To replace th
 `places-expansion-v1.json` publishes 18 user-approved generated portraits, six per scene: `library` (bookstore / indoor library), `museum` (art gallery / indoor museum), and `greenhouse` (indoor greenhouse only). Each has a 941 × 1672 preview and transparent SVG guide, a 360 × 640 thumbnail, and Korean/English composition instructions. These are native portrait compositions; the earlier square expansion remains separate. Outdoor greenhouses and general botanical gardens are not mapped to the indoor greenhouse category.
 
 Build from the preserved source photographs and traced SVGs with `node catalog/build-places-expansion-assets.mjs` from `backend`. Import with `docker compose exec -T api npm run catalog:import -- catalog/places-expansion-v1.json` from the repository root. The additive import preserves existing templates. The server candidate mapper prioritizes these scene keys from the corresponding raw Places365 labels; Android must also recognize the new categories before its automatic recommendation gate can trigger.
+
+## Refined camera guides (2026-11-15)
+
+`guides-v2.json` publishes version 2 of all 60 curated templates. It reuses the
+original previews and thumbnails. The new SVGs use a stronger light stroke
+with a narrow dark edge and retain dashed structural guides only for cues
+called out in the framing summary. Campus walk also uses a revised pose trace.
+The Korean and English summaries tell the photographer what to frame.
+The detailed instructions remain available in each template's details.
+
+Import this manifest **after** the original sets on a fresh database, or
+directly on an existing catalog to update the current versions. Original
+template versions and assets remain available for existing references.
+Do not re-import a v1 manifest on its own after publishing v2, because the
+importer sets the current version to the one declared in that manifest.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/guides-v2.json
+```

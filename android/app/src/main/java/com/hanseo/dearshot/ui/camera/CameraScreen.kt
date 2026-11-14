@@ -49,6 +49,7 @@ import com.hanseo.dearshot.ui.camera.component.CameraGuideSettingsSheet
 import com.hanseo.dearshot.data.remote.template.TemplateSummaryResponse
 import com.hanseo.dearshot.ui.camera.component.CameraTemplatePreviewDialog
 import com.hanseo.dearshot.ui.camera.component.CameraTemplateSelectionSheet
+import com.hanseo.dearshot.ui.camera.component.CameraTemplateSummaryHint
 
 @Composable
 fun CameraScreen(
@@ -441,10 +442,16 @@ fun CameraScreen(
                                     state = recommendationState,
                                     modifier = Modifier
                                         .align(Alignment.TopCenter)
-                                        .padding(
-                                            horizontal = 16.dp,
-                                            vertical = 12.dp,
-                                        ),
+                                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                                )
+                            } else if (cameraState.isGuideVisible) {
+                                CameraTemplateSummaryHint(
+                                    templateId = recommendedTemplate.id,
+                                    templateVersion = recommendedTemplate.version,
+                                    summary = recommendedTemplate.summary,
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .padding(horizontal = 16.dp, vertical = 12.dp)
                                 )
                             }
                         }
