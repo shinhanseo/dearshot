@@ -43,6 +43,8 @@
     <string name="camera_preview_start_failed">Unable to start the camera. Please try again.</string>
     <string name="camera_preview_retry">Try again</string>
     <string name="camera_brand">DEARSHOT</string>
+    <string name="camera_open_template_example">View example photo</string>
+    <string name="camera_close_template_example">Close</string>
     <string name="camera_choose_composition">Choose a composition</string>
     <string name="camera_open_composition_picker">Choose a place and composition</string>
     <string name="camera_flash">Flash</string>

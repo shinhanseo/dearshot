@@ -49,6 +49,7 @@ import com.hanseo.dearshot.ui.camera.component.CameraGuideSettingsSheet
 import com.hanseo.dearshot.data.remote.template.TemplateSummaryResponse
 import com.hanseo.dearshot.ui.camera.component.CameraTemplatePreviewDialog
 import com.hanseo.dearshot.ui.camera.component.CameraTemplateSelectionSheet
+import com.hanseo.dearshot.ui.camera.component.CameraTemplateExampleDialog
 import com.hanseo.dearshot.ui.camera.component.CameraTemplateSummaryHint
 
 @Composable
@@ -73,6 +74,13 @@ fun CameraScreen(
 
     val recommendedTemplate = manualTemplateState.template
         ?: (recommendationState as? CameraRecommendationUiState.Finished)?.template
+
+    var showCurrentTemplateExample by remember(
+        recommendedTemplate?.id,
+        recommendedTemplate?.version,
+    ) {
+        mutableStateOf(false)
+    }
 
     val templateSelectionViewModel: TemplateSelectionViewModel =
         hiltViewModel()
@@ -291,9 +299,11 @@ fun CameraScreen(
                 .safeDrawingPadding(),
         ) {
             CameraTopBar(
-                placeName = null,
                 templateName = recommendedTemplate?.title
                     ?.takeUnless { isScanning },
+                thumbnailUrl = recommendedTemplate?.thumbnailUrl
+                    ?.takeUnless { isScanning },
+                onExampleClick = { showCurrentTemplateExample = true },
                 flashEnabled = cameraState.flashEnabled,
                 flashAvailable =
                     permissionState.isGranted && cameraState.canChangeFlash,
@@ -519,6 +529,16 @@ fun CameraScreen(
                 previewTemplate = null
             },
         )
+    }
+
+    if (showCurrentTemplateExample && !isScanning) {
+        recommendedTemplate?.let { template ->
+            CameraTemplateExampleDialog(
+                title = template.title,
+                previewUrl = template.previewUrl,
+                onDismiss = { showCurrentTemplateExample = false },
+            )
+        }
     }
 
     previewTemplate?.let { template ->

@@ -3,7 +3,7 @@ package com.hanseo.dearshot.ui.camera.component
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,8 +21,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,12 +35,12 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.ui.theme.DearShotTheme
 
 @Composable
 fun CameraTopBar(
-    placeName: String?,
     templateName: String?,
     flashEnabled: Boolean,
     flashAvailable: Boolean,
@@ -50,8 +53,9 @@ fun CameraTopBar(
     isSwitching: Boolean = false,
     onPreviousRecommendation: () -> Unit = {},
     onNextRecommendation: () -> Unit = {},
+    thumbnailUrl: String? = null,
+    onExampleClick: () -> Unit = {},
 ) {
-    val hasRecommendations = recommendationCount > 0
     val showNavigation = recommendationCount > 1
 
     val previousEnabled =
@@ -168,109 +172,77 @@ fun CameraTopBar(
                 )
             }
 
-            Column(
+            Row(
                 modifier = Modifier
                     .weight(1f)
                     .then(swipeModifier),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    text = placeName
-                        ?: stringResource(R.string.camera_brand),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (showNavigation) {
+                    RecommendationArrow(
+                        isPrevious = true,
+                        enabled = previousEnabled,
+                        onClick = onPreviousRecommendation,
+                    )
+                }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    if (showNavigation) {
-                        RecommendationArrow(
-                            isPrevious = true,
-                            enabled = previousEnabled,
-                            onClick = onPreviousRecommendation,
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .clickable(
-                                enabled = !isSwitching,
-                                role = Role.Button,
-                                onClickLabel = stringResource(
-                                    R.string.camera_open_composition_picker,
-                                ),
-                                onClick = onCompositionClick,
-                            ),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(
-                            space = 4.dp,
-                            alignment = Alignment.CenterHorizontally,
-                        ),
+                if (!thumbnailUrl.isNullOrBlank()) {
+                    IconButton(
+                        onClick = onExampleClick,
+                        enabled = !isSwitching,
+                        modifier = Modifier.size(48.dp),
                     ) {
-                        Text(
-                            text = templateName
-                                ?: stringResource(
-                                    R.string.camera_choose_composition,
-                                ),
-                            modifier = Modifier.weight(
-                                weight = 1f,
-                                fill = false,
+                        AsyncImage(
+                            model = thumbnailUrl,
+                            contentDescription = stringResource(
+                                R.string.camera_open_template_example,
                             ),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-
-                        when {
-                            isSwitching -> {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(14.dp),
-                                    strokeWidth = 2.dp,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-
-                            hasRecommendations -> {
-                                Text(
-                                    text = stringResource(
-                                        R.string.camera_recommendation_position,
-                                        selectedIndex + 1,
-                                        recommendationCount,
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-
-                            else -> {
-                                Icon(
-                                    painter = painterResource(
-                                        R.drawable.ic_camera_expand_more,
-                                    ),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
-                    }
-
-                    if (showNavigation) {
-                        RecommendationArrow(
-                            isPrevious = false,
-                            enabled = nextEnabled,
-                            onClick = onNextRecommendation,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(RoundedCornerShape(6.dp)),
                         )
                     }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clickable(
+                            enabled = !isSwitching,
+                            role = Role.Button,
+                            onClickLabel = stringResource(
+                                R.string.camera_open_composition_picker,
+                            ),
+                            onClick = onCompositionClick,
+                        )
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = templateName
+                            ?: stringResource(R.string.camera_choose_composition),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
+                if (showNavigation) {
+                    RecommendationArrow(
+                        isPrevious = false,
+                        enabled = nextEnabled,
+                        onClick = onNextRecommendation,
+                        showProgress = isSwitching,
+                    )
+                } else if (isSwitching) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(14.dp),
+                        strokeWidth = 2.dp,
+                    )
                 }
             }
 
@@ -298,32 +270,40 @@ private fun RecommendationArrow(
     isPrevious: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    showProgress: Boolean = false,
 ) {
     IconButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.size(48.dp),
     ) {
-        Icon(
-            painter = painterResource(
-                R.drawable.ic_camera_expand_more,
-            ),
-            contentDescription = stringResource(
-                if (isPrevious) {
-                    R.string.camera_previous_recommendation
-                } else {
-                    R.string.camera_next_recommendation
-                },
-            ),
-            modifier = Modifier
-                .size(20.dp)
-                .rotate(
-                    if (isPrevious) 90f else -90f,
+        if (showProgress) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(14.dp),
+                strokeWidth = 2.dp,
+            )
+        } else {
+            Icon(
+                painter = painterResource(
+                    R.drawable.ic_camera_expand_more,
                 ),
-            tint = MaterialTheme.colorScheme.primary.copy(
-                alpha = if (enabled) 1f else 0.25f,
-            ),
-        )
+                contentDescription = stringResource(
+                    if (isPrevious) {
+                        R.string.camera_previous_recommendation
+                    } else {
+                        R.string.camera_next_recommendation
+                    },
+                ),
+                modifier = Modifier
+                    .size(20.dp)
+                    .rotate(
+                        if (isPrevious) 90f else -90f,
+                    ),
+                tint = MaterialTheme.colorScheme.primary.copy(
+                    alpha = if (enabled) 1f else 0.25f,
+                ),
+            )
+        }
     }
 }
 
@@ -336,7 +316,6 @@ private fun RecommendationArrow(
 private fun CameraTopBarRecommendationsPreview() {
     DearShotTheme {
         CameraTopBar(
-            placeName = null,
             templateName = "테라스의 여유",
             flashEnabled = false,
             flashAvailable = true,
@@ -358,7 +337,6 @@ private fun CameraTopBarRecommendationsPreview() {
 private fun CameraTopBarBeforeRecommendationPreview() {
     DearShotTheme {
         CameraTopBar(
-            placeName = null,
             templateName = null,
             flashEnabled = false,
             flashAvailable = false,
