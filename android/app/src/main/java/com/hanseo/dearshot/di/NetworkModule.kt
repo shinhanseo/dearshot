@@ -3,6 +3,7 @@ package com.hanseo.dearshot.di
 import com.hanseo.dearshot.data.remote.ApiClient
 import com.hanseo.dearshot.data.remote.auth.SessionApi
 import com.hanseo.dearshot.data.remote.config.AppConfigApi
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackApi
 import com.hanseo.dearshot.data.remote.auth.AuthApi
 import dagger.Module
 import dagger.Provides
@@ -54,6 +55,11 @@ object NetworkModule {
     fun provideSceneAnalysisApi(
         apiClient: ApiClient,
     ): SceneAnalysisApi = apiClient.create(SceneAnalysisApi::class.java)
+
+    @Provides
+    @Singleton
+    fun providePhotoFeedbackApi(apiClient: ApiClient): PhotoFeedbackApi =
+        apiClient.create(PhotoFeedbackApi::class.java)
 
     @Provides
     @Singleton

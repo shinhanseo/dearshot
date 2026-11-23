@@ -20,6 +20,7 @@ import com.hanseo.dearshot.camera.CameraLens
 import com.hanseo.dearshot.camera.CameraSession
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoStore
+import com.hanseo.dearshot.domain.feedback.FirstShotFeedback
 import java.io.File
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CancellationException
@@ -67,6 +68,7 @@ class CameraScreenState(
     val session: CameraSession,
     private val lensState: MutableState<CameraLens>,
     private val photoStore: CapturedPhotoStore,
+    private val firstShotFeedback: FirstShotFeedback,
     private val scope: CoroutineScope,
 ) {
     private var objectExpiryJob: Job? = null
@@ -221,6 +223,7 @@ class CameraScreenState(
                 result.fold(
                     onSuccess = { file ->
                         photoStore.onPhotoSaved(file, guide)
+                        firstShotFeedback.requestAfterSave(file, guide)
 
                         Log.d(
                             "CameraCapture",
@@ -343,17 +346,20 @@ fun rememberCameraScreenState(
     }
 
     val photoStore = dependencies.photoStore
+    val firstShotFeedback = dependencies.firstShotFeedback
 
     return remember(
         scope,
         lensState,
         session,
         photoStore,
+        firstShotFeedback,
     ) {
         CameraScreenState(
             session = session,
             lensState = lensState,
             photoStore = photoStore,
+            firstShotFeedback = firstShotFeedback,
             scope = scope,
         )
     }

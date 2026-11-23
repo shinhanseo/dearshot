@@ -1,0 +1,109 @@
+package com.hanseo.dearshot.domain.feedback
+
+import androidx.annotation.MainThread
+import com.hanseo.dearshot.data.device.AppInfoProvider
+import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
+import com.hanseo.dearshot.data.remote.ApiFailure
+import com.hanseo.dearshot.data.remote.ApiResult
+import com.hanseo.dearshot.data.remote.apiCall
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackApi
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackCapture
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackCreated
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackRequest
+import com.hanseo.dearshot.data.remote.feedback.PhotoFeedbackTemplate
+import com.hanseo.dearshot.data.remote.upload.UploadResponse
+import com.hanseo.dearshot.data.repository.UploadRepository
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.math.abs
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+sealed interface FirstShotFeedbackState {
+    data object Requesting : FirstShotFeedbackState
+    data class Queued(val response: PhotoFeedbackCreated) : FirstShotFeedbackState
+    data class Failed(val error: ApiFailure) : FirstShotFeedbackState
+}
+
+data class FeedbackRecommendation(
+    val analysisId: String,
+    val templateId: String,
+    val templateVersion: Int,
+)
+
+data class FirstShotFeedbackRequest(
+    val photoId: String,
+    val state: FirstShotFeedbackState,
+)
+
+/** Keeps the first-shot reservation and request alive for the capture session. */
+@Singleton
+class FirstShotFeedback @Inject constructor(
+    private val uploadRepository: UploadRepository,
+    private val api: PhotoFeedbackApi,
+    private val appInfoProvider: AppInfoProvider,
+) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val _requests =
+        MutableStateFlow<Map<FeedbackRecommendation, FirstShotFeedbackRequest>>(emptyMap())
+    val requests = _requests.asStateFlow()
+
+    @MainThread
+    fun requestAfterSave(file: File, guide: CapturedPhotoGuide?) {
+        if (guide == null || !guide.guideEnabled) return
+        val analysisId = guide.recommendationAnalysisId ?: return
+        val recommendation = FeedbackRecommendation(analysisId, guide.templateId, guide.templateVersion)
+        if (recommendation in _requests.value) return
+
+        val photoId = file.nameWithoutExtension
+        setState(recommendation, photoId, FirstShotFeedbackState.Requesting)
+        scope.launch {
+            val result = when (val upload = uploadRepository.uploadFeedbackPhoto(file)) {
+                is ApiResult.Failure -> upload
+                is ApiResult.Success -> apiCall {
+                    api.create(
+                        idempotencyKey = photoId,
+                        request = PhotoFeedbackRequest(
+                            uploadId = upload.data.uploadId,
+                            locale = appInfoProvider.getLocale(),
+                            template = PhotoFeedbackTemplate(guide.templateId, guide.templateVersion),
+                            capture = upload.data.captureMetadata(guide.guideEnabled),
+                        ),
+                    )
+                }
+            }
+            val state = when (result) {
+                is ApiResult.Success -> FirstShotFeedbackState.Queued(result.data)
+                is ApiResult.Failure -> FirstShotFeedbackState.Failed(result.error)
+            }
+            setState(recommendation, photoId, state)
+        }
+    }
+
+    private fun setState(
+        recommendation: FeedbackRecommendation,
+        photoId: String,
+        state: FirstShotFeedbackState,
+    ) {
+        _requests.update { it + (recommendation to FirstShotFeedbackRequest(photoId, state)) }
+    }
+
+    private fun UploadResponse.captureMetadata(guideEnabled: Boolean): PhotoFeedbackCapture {
+        // The upload response gives the JPEG dimensions after EXIF rotation.
+        val landscape = width > height
+        val ratio = maxOf(width, height).toDouble() / minOf(width, height)
+        val supportedRatios = mapOf("1:1" to 1.0, "4:3" to 4.0 / 3, "9:16" to 16.0 / 9)
+        val closestRatio = supportedRatios.minBy { (_, value) -> abs(value - ratio) }.key
+        return PhotoFeedbackCapture(
+            aspectRatio = closestRatio,
+            orientation = if (landscape) "LANDSCAPE" else "PORTRAIT",
+            guideEnabled = guideEnabled,
+        )
+    }
+}

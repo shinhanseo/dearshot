@@ -4,6 +4,7 @@ import androidx.annotation.MainThread
 import androidx.lifecycle.ViewModel
 import com.hanseo.dearshot.camera.CameraSession
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoStore
+import com.hanseo.dearshot.domain.feedback.FirstShotFeedback
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import javax.inject.Provider
@@ -16,6 +17,7 @@ import javax.inject.Provider
 class CameraDependenciesViewModel @Inject constructor(
     private val cameraSessionProvider: Provider<CameraSession>,
     val photoStore: CapturedPhotoStore,
+    val firstShotFeedback: FirstShotFeedback,
 ) : ViewModel() {
 
     @MainThread
