@@ -28,6 +28,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.camera.CameraLens
+import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureControls
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureErrorDialog
 import com.hanseo.dearshot.ui.camera.component.CameraPermissionContent
@@ -288,6 +289,7 @@ fun CameraScreen(
         scanStage == CameraScanStage.RECOGNIZING ||
             scanStage == CameraScanStage.RECOMMENDING
         )
+    val showTemplateGuide = cameraState.isGuideVisible && !isScanning
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -352,7 +354,7 @@ fun CameraScreen(
                         modifier = Modifier.fillMaxSize(),
                     )
 
-                    if (cameraState.isGuideVisible && !isScanning) {
+                    if (showTemplateGuide) {
                         recommendedTemplate?.let { template ->
                             CameraTemplateOverlay(
                                 guide = template.guide,
@@ -484,7 +486,17 @@ fun CameraScreen(
                 isCapturing = cameraState.isCapturing,
                 switchCameraEnabled = permissionState.isGranted && cameraState.canSwitchCamera,
                 onOpenPhotos = onOpenPhotos,
-                onCapture = cameraState::capture,
+                onCapture = {
+                    val guide = recommendedTemplate?.let { template ->
+                        CapturedPhotoGuide(
+                            templateId = template.id,
+                            templateVersion = template.version,
+                            guideEnabled = showTemplateGuide && template.guide.type == "SVG_OVERLAY",
+                            recommendationAnalysisId = activeRecommendation?.response?.analysisId,
+                        )
+                    }
+                    cameraState.capture(guide)
+                },
                 onSwitchCamera = cameraState::switchCamera,
             )
         }

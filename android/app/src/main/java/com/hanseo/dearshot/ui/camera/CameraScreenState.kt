@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.hanseo.dearshot.camera.CameraLens
 import com.hanseo.dearshot.camera.CameraSession
+import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoStore
 import java.io.File
 import kotlin.coroutines.resume
@@ -198,7 +199,7 @@ class CameraScreenState(
     }
 
     @MainThread
-    fun capture() {
+    fun capture(guide: CapturedPhotoGuide?) {
         if (!canCapture) return
 
         // 코루틴 시작 전에 설정해서 연속 클릭을 차단한다.
@@ -219,7 +220,7 @@ class CameraScreenState(
 
                 result.fold(
                     onSuccess = { file ->
-                        photoStore.onPhotoSaved()
+                        photoStore.onPhotoSaved(file, guide)
 
                         Log.d(
                             "CameraCapture",

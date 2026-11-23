@@ -27,8 +27,13 @@ class CapturedPhotoStore @Inject constructor(
     private val _photoCount = MutableStateFlow(0)
     val photoCount = _photoCount.asStateFlow()
 
+    private val guidesByPhotoId = MutableStateFlow<Map<String, CapturedPhotoGuide>>(emptyMap())
+
     /** CameraX 저장 성공 시 호출한다. 화면 이동과 무관하게 세션 개수를 유지한다. */
-    fun onPhotoSaved() {
+    fun onPhotoSaved(file: File, guide: CapturedPhotoGuide?) {
+        if (guide != null) {
+            guidesByPhotoId.update { it + (file.nameWithoutExtension to guide) }
+        }
         _photoCount.update { it + 1 }
     }
 
@@ -89,6 +94,7 @@ class CapturedPhotoStore @Inject constructor(
                         file = file,
                         savedAtMillis = file.lastModified(),
                         sizeBytes = sizeBytes,
+                        guide = guidesByPhotoId.value[file.nameWithoutExtension],
                     )
                 }
                 .sortedWith(
