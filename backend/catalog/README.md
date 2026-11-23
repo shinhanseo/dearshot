@@ -88,9 +88,21 @@ guide's rendered alpha bounds. All 18 templates now advertise 9:16 only.
 The source photos were regenerated with the original scene and pose as
 references, so framing and visible surroundings may differ from v1. These are
 AI-generated composition examples. The previous published assets and versions
-continue to resolve. Import v4 last so the earlier manifests do not reset the
+continue to resolve. Import v4 after v3 so the earlier manifests do not reset the
 current version or template aspect ratios.
 
 ```sh
 docker compose exec -T api npm run catalog:import -- catalog/portrait-v4.json
+```
+
+## Thinner camera guides (2026-11-23)
+
+`thin-guides-v5.json` updates the 36 guides that were still on v2. At a
+300-unit reference width, the light stroke is now 1.45 units and its dark
+edge is 2.5 units, matching the current v3 and v4 guides. The update reuses
+the pose paths, previews, thumbnails and instructions from v2. Import after
+the earlier catalogs to select v5 for these templates.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/thin-guides-v5.json
 ```
