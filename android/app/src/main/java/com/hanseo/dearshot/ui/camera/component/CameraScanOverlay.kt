@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.TextStyle
@@ -154,11 +153,18 @@ private fun CameraScanProgress(
         }
     }
 
+    val progressDurationMillis = when (stage) {
+        CameraScanStage.STABILIZING -> 0
+        CameraScanStage.RECOGNIZING -> 600
+        CameraScanStage.RECOMMENDING -> 1_400
+        CameraScanStage.COMPLETE -> 420
+    }
+
     val progress by animateFloatAsState(
         targetValue = targetProgress,
         animationSpec = tween(
-            durationMillis = 650,
-            easing = FastOutSlowInEasing,
+            durationMillis = progressDurationMillis,
+            easing = LinearEasing,
         ),
         label = "scan progress",
     )
