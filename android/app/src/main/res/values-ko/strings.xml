@@ -138,4 +138,22 @@
     <string name="photo_preview_previous">이전 사진</string>
     <string name="photo_preview_next">다음 사진</string>
     <string name="photo_preview_position">%1$d / %2$d</string>
+
+    <string name="camera_feedback_checking">방금 찍은 사진 확인 중…</string>
+    <string name="camera_feedback_unavailable">이 사진의 촬영 팁을 가져오지 못했어요.</string>
+    <string name="camera_feedback_move_subject_left">인물을 화면 왼쪽에 조금 더 배치해보세요.</string>
+    <string name="camera_feedback_move_subject_right">인물을 화면 오른쪽에 조금 더 배치해보세요.</string>
+    <string name="camera_feedback_move_subject_up">인물이 화면에서 조금 더 위에 오게 해보세요.</string>
+    <string name="camera_feedback_move_subject_down">인물이 화면에서 조금 더 아래에 오게 해보세요.</string>
+    <string name="camera_feedback_step_closer">한 걸음 가까이 다가가보세요.</string>
+    <string name="camera_feedback_step_back">한 걸음 뒤로 물러서보세요.</string>
+    <string name="camera_feedback_straighten_horizon">폰을 살짝 돌려 수평선을 맞춰보세요.</string>
+    <string name="camera_feedback_lower_camera">카메라를 조금 낮춰보세요.</string>
+    <string name="camera_feedback_raise_camera">카메라를 조금 올려보세요.</string>
+    <string name="camera_feedback_reduce_headroom">머리 위 여백을 조금 줄여보세요.</string>
+    <string name="camera_feedback_face_camera">인물에게 카메라를 봐달라고 해보세요.</string>
+    <string name="camera_feedback_relax_pose">인물에게 어깨의 힘을 빼달라고 해보세요.</string>
+    <string name="camera_feedback_improve_lighting">인물이 빛을 향해 몸을 살짝 돌리게 해보세요.</string>
+    <string name="camera_feedback_soften_expression">인물에게 표정을 조금 풀어달라고 해보세요.</string>
+    <string name="camera_feedback_keep_current">이 구도 그대로 좋아요.</string>
 </resources>

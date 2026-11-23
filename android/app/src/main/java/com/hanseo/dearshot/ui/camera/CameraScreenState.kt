@@ -94,6 +94,7 @@ class CameraScreenState(
 
     // 카메라 화면이 재생성되어도 현재 세션의 촬영 개수를 유지한다.
     val photoCount = photoStore.photoCount
+    val firstShotFeedbackRequests = firstShotFeedback.requests
 
     var motionStatus by mutableStateOf(com.hanseo.dearshot.camera.motion.CameraMotionStatus.WARMING_UP)
         private set

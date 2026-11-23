@@ -3,8 +3,10 @@ package com.hanseo.dearshot.data.remote.feedback
 import kotlinx.serialization.Serializable
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.Path
 
 interface PhotoFeedbackApi {
     @POST("photo-feedbacks")
@@ -12,6 +14,11 @@ interface PhotoFeedbackApi {
         @Header("Idempotency-Key") idempotencyKey: String,
         @Body request: PhotoFeedbackRequest,
     ): Response<PhotoFeedbackCreated>
+
+    @GET("photo-feedbacks/{feedbackId}")
+    suspend fun get(
+        @Path("feedbackId") feedbackId: String,
+    ): Response<PhotoFeedbackStatus>
 }
 
 @Serializable
@@ -39,3 +46,17 @@ data class PhotoFeedbackCreated(
     val pollAfterMs: Long,
     val expiresAt: String,
 )
+
+@Serializable
+data class PhotoFeedbackStatus(
+    val status: String,
+    val pollAfterMs: Long? = null,
+    val result: PhotoFeedbackResult? = null,
+    val failureCode: String? = null,
+)
+
+@Serializable
+data class PhotoFeedbackResult(val primary: PhotoFeedbackAction)
+
+@Serializable
+data class PhotoFeedbackAction(val actionCode: String)

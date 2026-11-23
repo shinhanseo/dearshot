@@ -29,6 +29,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.camera.CameraLens
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
+import com.hanseo.dearshot.domain.feedback.FeedbackRecommendation
+import com.hanseo.dearshot.ui.camera.component.CameraCaptureFeedbackHint
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureControls
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureErrorDialog
 import com.hanseo.dearshot.ui.camera.component.CameraPermissionContent
@@ -290,6 +292,14 @@ fun CameraScreen(
             scanStage == CameraScanStage.RECOMMENDING
         )
     val showTemplateGuide = cameraState.isGuideVisible && !isScanning
+    val feedbackRequests by cameraState.firstShotFeedbackRequests.collectAsStateWithLifecycle()
+    val activeFeedback = activeRecommendation?.let { recommendation ->
+        recommendation.template?.let { template ->
+            feedbackRequests[
+                FeedbackRecommendation(recommendation.response.analysisId, template.id, template.version)
+            ]?.state
+        }
+    }
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -456,7 +466,14 @@ fun CameraScreen(
                                         .align(Alignment.TopCenter)
                                         .padding(horizontal = 16.dp, vertical = 12.dp)
                                 )
-                            } else if (cameraState.isGuideVisible) {
+                            } else if (showTemplateGuide && activeFeedback != null) {
+                                CameraCaptureFeedbackHint(
+                                    state = activeFeedback,
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                                )
+                            } else if (showTemplateGuide) {
                                 CameraTemplateSummaryHint(
                                     templateId = recommendedTemplate.id,
                                     templateVersion = recommendedTemplate.version,

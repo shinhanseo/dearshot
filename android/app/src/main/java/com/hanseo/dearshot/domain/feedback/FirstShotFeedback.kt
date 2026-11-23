@@ -17,18 +17,27 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 sealed interface FirstShotFeedbackState {
     data object Requesting : FirstShotFeedbackState
-    data class Queued(val response: PhotoFeedbackCreated) : FirstShotFeedbackState
-    data class Failed(val error: ApiFailure) : FirstShotFeedbackState
+    data class Checking(val feedbackId: String) : FirstShotFeedbackState
+    data class Ready(val feedbackId: String, val actionCode: String) : FirstShotFeedbackState
+    data class Failed(
+        val feedbackId: String? = null,
+        val error: ApiFailure? = null,
+        val failureCode: String? = null,
+    ) : FirstShotFeedbackState
 }
 
 data class FeedbackRecommendation(
@@ -79,8 +88,16 @@ class FirstShotFeedback @Inject constructor(
                 }
             }
             val state = when (result) {
-                is ApiResult.Success -> FirstShotFeedbackState.Queued(result.data)
-                is ApiResult.Failure -> FirstShotFeedbackState.Failed(result.error)
+                is ApiResult.Success -> {
+                    setState(recommendation, photoId, FirstShotFeedbackState.Checking(result.data.feedbackId))
+                    withTimeoutOrNull(30.seconds) {
+                        poll(result.data)
+                    } ?: FirstShotFeedbackState.Failed(
+                        feedbackId = result.data.feedbackId,
+                        failureCode = "POLLING_TIMEOUT",
+                    )
+                }
+                is ApiResult.Failure -> FirstShotFeedbackState.Failed(error = result.error)
             }
             setState(recommendation, photoId, state)
         }
@@ -92,6 +109,36 @@ class FirstShotFeedback @Inject constructor(
         state: FirstShotFeedbackState,
     ) {
         _requests.update { it + (recommendation to FirstShotFeedbackRequest(photoId, state)) }
+    }
+
+    private suspend fun poll(job: PhotoFeedbackCreated): FirstShotFeedbackState {
+        var pollAfterMs = job.pollAfterMs
+        while (true) {
+            delay(pollAfterMs.coerceAtLeast(250L).milliseconds)
+            when (val result = apiCall { api.get(job.feedbackId) }) {
+                is ApiResult.Failure -> {
+                    return FirstShotFeedbackState.Failed(job.feedbackId, error = result.error)
+                }
+                is ApiResult.Success -> {
+                    val response = result.data
+                    when (response.status) {
+                        "QUEUED", "PROCESSING" -> pollAfterMs = response.pollAfterMs ?: job.pollAfterMs
+                        "COMPLETED" -> {
+                            val action = response.result?.primary
+                                ?: return FirstShotFeedbackState.Failed(
+                                    job.feedbackId,
+                                    failureCode = "MISSING_FEEDBACK_RESULT",
+                                )
+                            return FirstShotFeedbackState.Ready(job.feedbackId, action.actionCode)
+                        }
+                        else -> return FirstShotFeedbackState.Failed(
+                            job.feedbackId,
+                            failureCode = response.failureCode ?: response.status,
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun UploadResponse.captureMetadata(guideEnabled: Boolean): PhotoFeedbackCapture {

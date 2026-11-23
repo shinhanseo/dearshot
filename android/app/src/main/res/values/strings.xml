@@ -138,4 +138,22 @@
     <string name="photo_preview_previous">Previous photo</string>
     <string name="photo_preview_next">Next photo</string>
     <string name="photo_preview_position">%1$d / %2$d</string>
+
+    <string name="camera_feedback_checking">Checking the photo you just took…</string>
+    <string name="camera_feedback_unavailable">Couldn’t get a tip for this photo.</string>
+    <string name="camera_feedback_move_subject_left">Move the subject a little left in the frame.</string>
+    <string name="camera_feedback_move_subject_right">Move the subject a little right in the frame.</string>
+    <string name="camera_feedback_move_subject_up">Bring the subject higher in the frame.</string>
+    <string name="camera_feedback_move_subject_down">Bring the subject lower in the frame.</string>
+    <string name="camera_feedback_step_closer">Take a small step closer.</string>
+    <string name="camera_feedback_step_back">Take a small step back.</string>
+    <string name="camera_feedback_straighten_horizon">Tilt the phone slightly to level the horizon.</string>
+    <string name="camera_feedback_lower_camera">Lower the camera a little.</string>
+    <string name="camera_feedback_raise_camera">Raise the camera a little.</string>
+    <string name="camera_feedback_reduce_headroom">Leave less space above the head.</string>
+    <string name="camera_feedback_face_camera">Ask the subject to look at the camera.</string>
+    <string name="camera_feedback_relax_pose">Ask the subject to relax their shoulders.</string>
+    <string name="camera_feedback_improve_lighting">Turn the subject toward the light.</string>
+    <string name="camera_feedback_soften_expression">Ask the subject to relax their expression.</string>
+    <string name="camera_feedback_keep_current">This composition looks good as it is.</string>
 </resources>
