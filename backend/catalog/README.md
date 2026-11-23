@@ -58,3 +58,39 @@ importer sets the current version to the one declared in that manifest.
 ```sh
 docker compose exec -T api npm run catalog:import -- catalog/guides-v2.json
 ```
+
+## Pose clarity revision for review numbers 01–12 (2026-11-19)
+
+Import `guides-v3.json` after v2 to select version 3 for the six cafe
+templates and the six flower/greenhouse square templates. The new editable
+SVG paths follow the source photograph's head direction, arm bends, hand
+placement and seated or standing leg positions. Their light strokes are
+thinner than v2, with a narrow dark edge. Structural dashed lines are removed
+from this set so the pose remains the focus. Previews and their aspect ratios
+are reused. Existing v1/v2 references continue to resolve.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/guides-v3.json
+```
+
+Review number 07 deliberately keeps the subject small to match the wide
+flower-field example. Its full pose is best checked in the example preview.
+
+## Portrait replacements for review numbers 07–24 (2026-11-19)
+
+`portrait-v4.json` replaces the current square flower/greenhouse, hanok and
+stairs/architecture sets with 18 portrait compositions. Each v4 directory
+contains a newly generated 900 × 1600 WebP preview, a 360 × 640 thumbnail and
+a manually traced SVG using the same 900 × 1600 coordinate space. The SVG
+viewBox is 300 × 533.333333. The subject boxes are measured from each new
+guide's rendered alpha bounds. All 18 templates now advertise 9:16 only.
+
+The source photos were regenerated with the original scene and pose as
+references, so framing and visible surroundings may differ from v1. These are
+AI-generated composition examples. The previous published assets and versions
+continue to resolve. Import v4 last so the earlier manifests do not reset the
+current version or template aspect ratios.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/portrait-v4.json
+```
