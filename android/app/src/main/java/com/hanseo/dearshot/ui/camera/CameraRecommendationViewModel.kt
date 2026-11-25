@@ -125,6 +125,22 @@ class CameraRecommendationViewModel @Inject constructor(
     private val templateCache =
         mutableMapOf<TemplateCacheKey, TemplateDetailResponse>()
 
+    init {
+        viewModelScope.launch {
+            aiAnalysisPreference.collect { preference ->
+                if (preference == AiAnalysisPreference.Disabled) {
+                    requestJob?.cancel()
+                    requestJob = null
+                    switchJob?.cancel()
+                    switchJob = null
+                    templateCache.clear()
+                    lastSnapshotId = null
+                    _uiState.value = CameraRecommendationUiState.Idle
+                }
+            }
+        }
+    }
+
     @MainThread
     fun onSnapshotReady(snapshot: RecommendationSnapshot) {
         if (aiAnalysisPreference.value != AiAnalysisPreference.Enabled) return

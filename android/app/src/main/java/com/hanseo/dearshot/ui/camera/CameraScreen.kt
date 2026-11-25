@@ -61,6 +61,7 @@ import com.hanseo.dearshot.ui.camera.component.CameraTemplateSummaryHint
 fun CameraScreen(
     onOpenLogin: () -> Unit,
     onOpenPhotos: () -> Unit,
+    onOpenMyPage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val permissionState = rememberCameraPermissionState()
@@ -306,7 +307,7 @@ fun CameraScreen(
         )
     val showTemplateGuide = cameraState.isGuideVisible && !isScanning
     val feedbackRequests by cameraState.firstShotFeedbackRequests.collectAsStateWithLifecycle()
-    val activeFeedback = activeRecommendation?.let { recommendation ->
+    val activeFeedback = activeRecommendation?.takeIf { isAiAnalysisEnabled }?.let { recommendation ->
         recommendation.template?.let { template ->
             feedbackRequests[
                 FeedbackRecommendation(recommendation.response.analysisId, template.id, template.version)
@@ -340,9 +341,7 @@ fun CameraScreen(
                         openTemplateSelection()
                     }
                 },
-                onMyPageClick = {
-                    // 마이페이지 이동 연결 예정
-                },
+                onMyPageClick = onOpenMyPage,
                 recommendationCount = if (isScanning) {
                     0
                 } else {

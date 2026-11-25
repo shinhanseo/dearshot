@@ -161,4 +161,11 @@
     <string name="camera_ai_consent_enable">AI 분석 켜기</string>
     <string name="camera_ai_consent_skip">지금은 건너뛰기</string>
     <string name="camera_ai_consent_save_failed">선택을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="mypage_title">마이페이지</string>
+    <string name="mypage_guest">게스트로 이용 중</string>
+    <string name="mypage_login">로그인</string>
+    <string name="mypage_capture_library">촬영과 구도</string>
+    <string name="mypage_session_photos">이번 촬영 사진</string>
+    <string name="mypage_capture_settings">촬영 설정</string>
+    <string name="mypage_ai_analysis">AI 분석</string>
 </resources>

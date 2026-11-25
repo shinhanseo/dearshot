@@ -161,4 +161,11 @@
     <string name="camera_ai_consent_enable">Enable AI analysis</string>
     <string name="camera_ai_consent_skip">Skip for now</string>
     <string name="camera_ai_consent_save_failed">Could not save your choice. Try again.</string>
+    <string name="mypage_title">My page</string>
+    <string name="mypage_guest">Using DearShot as a guest</string>
+    <string name="mypage_login">Sign in</string>
+    <string name="mypage_capture_library">Photos and guides</string>
+    <string name="mypage_session_photos">Photos from this session</string>
+    <string name="mypage_capture_settings">Camera settings</string>
+    <string name="mypage_ai_analysis">AI analysis</string>
 </resources>

@@ -44,6 +44,8 @@ import com.hanseo.dearshot.ui.login.LoginScreen
 import androidx.activity.compose.LocalActivity
 import com.hanseo.dearshot.data.device.auth.KakaoLoginClient
 import com.hanseo.dearshot.ui.camera.CameraScreen
+import com.hanseo.dearshot.ui.mypage.MyPageScreen
+import com.hanseo.dearshot.ui.mypage.MyPageViewModel
 import com.hanseo.dearshot.data.local.photo.CapturedPhoto
 import com.hanseo.dearshot.ui.photos.PhotoListScreen
 import com.hanseo.dearshot.ui.photos.PhotoListViewModel
@@ -56,6 +58,9 @@ private data object StartRoute : NavKey
 
 @Serializable
 private data object CameraRoute : NavKey
+
+@Serializable
+private data object MyPageRoute : NavKey
 
 @Serializable
 private data object PhotoListRoute : NavKey
@@ -138,6 +143,11 @@ fun AppNavigation(
 
             entry<CameraRoute> {
                 CameraScreen(
+                    onOpenMyPage = {
+                        if (backStack.lastOrNull() == CameraRoute) {
+                            backStack.add(MyPageRoute)
+                        }
+                    },
                     onOpenPhotos = {
                         if (backStack.lastOrNull() == CameraRoute) {
                             backStack.add(PhotoListRoute)
@@ -149,6 +159,35 @@ fun AppNavigation(
                         )
                     },
                     modifier = Modifier
+                )
+            }
+
+            entry<MyPageRoute> {
+                val viewModel: MyPageViewModel = hiltViewModel()
+                val account by viewModel.account.collectAsStateWithLifecycle()
+                val preference by viewModel.aiAnalysisPreference.collectAsStateWithLifecycle()
+                val saveState by viewModel.saveState.collectAsStateWithLifecycle()
+
+                MyPageScreen(
+                    account = account,
+                    aiAnalysisPreference = preference,
+                    saveState = saveState,
+                    onAiAnalysisChange = viewModel::setAiAnalysisEnabled,
+                    onOpenPhotos = {
+                        if (backStack.lastOrNull() == MyPageRoute) {
+                            backStack.add(PhotoListRoute)
+                        }
+                    },
+                    onOpenLogin = {
+                        if (backStack.lastOrNull() == MyPageRoute) {
+                            backStack.add(LoginRoute(provider = loginProvider))
+                        }
+                    },
+                    onBack = {
+                        if (backStack.lastOrNull() == MyPageRoute) {
+                            backStack.removeLastOrNull()
+                        }
+                    },
                 )
             }
 

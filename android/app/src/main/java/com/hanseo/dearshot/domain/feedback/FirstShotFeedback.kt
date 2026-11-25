@@ -125,6 +125,9 @@ class FirstShotFeedback @Inject constructor(
         var pollAfterMs = job.pollAfterMs
         while (true) {
             delay(pollAfterMs.coerceAtLeast(250L).milliseconds)
+            if (!aiAnalysisPreferencesStore.isEnabled()) {
+                return FirstShotFeedbackState.Failed(job.feedbackId)
+            }
             when (val result = apiCall { api.get(job.feedbackId) }) {
                 is ApiResult.Failure -> {
                     return FirstShotFeedbackState.Failed(job.feedbackId, error = result.error)
