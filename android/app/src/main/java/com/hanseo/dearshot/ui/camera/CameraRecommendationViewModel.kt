@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hanseo.dearshot.analysis.recommendation.RecommendationSnapshot
 import com.hanseo.dearshot.data.device.AppInfoProvider
+import com.hanseo.dearshot.data.local.AiAnalysisPreference
+import com.hanseo.dearshot.data.local.AiAnalysisPreferencesStore
 import com.hanseo.dearshot.data.remote.ApiFailure
 import com.hanseo.dearshot.data.remote.ApiResult
 import com.hanseo.dearshot.data.remote.scene.SceneAnalysisStatusResponse
@@ -14,11 +16,14 @@ import com.hanseo.dearshot.data.repository.TemplateRepository
 import com.hanseo.dearshot.domain.recommendation.RequestSceneRecommendationUseCase
 import com.hanseo.dearshot.domain.recommendation.SceneRecommendationResult
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class ManualTemplateUiState(
@@ -27,6 +32,12 @@ data class ManualTemplateUiState(
     val applicationVersion: Long = 0,
     val error: ApiFailure? = null,
 )
+
+enum class AiAnalysisConsentSaveState {
+    Idle,
+    Saving,
+    Failed,
+}
 
 sealed interface CameraRecommendationUiState {
 
@@ -58,7 +69,33 @@ class CameraRecommendationViewModel @Inject constructor(
     private val requestRecommendation: RequestSceneRecommendationUseCase,
     private val appInfoProvider: AppInfoProvider,
     private val templateRepository: TemplateRepository,
+    private val aiAnalysisPreferencesStore: AiAnalysisPreferencesStore,
 ) : ViewModel() {
+
+    val aiAnalysisPreference = aiAnalysisPreferencesStore.preference.stateIn<AiAnalysisPreference?>(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = null,
+    )
+
+    private val _consentSaveState = MutableStateFlow(AiAnalysisConsentSaveState.Idle)
+    val consentSaveState = _consentSaveState.asStateFlow()
+
+    @MainThread
+    fun saveAiAnalysisConsent(enabled: Boolean) {
+        if (_consentSaveState.value == AiAnalysisConsentSaveState.Saving) return
+        if (aiAnalysisPreference.value != AiAnalysisPreference.NotDecided) return
+
+        _consentSaveState.value = AiAnalysisConsentSaveState.Saving
+        viewModelScope.launch {
+            try {
+                aiAnalysisPreferencesStore.setEnabled(enabled)
+                _consentSaveState.value = AiAnalysisConsentSaveState.Idle
+            } catch (_: IOException) {
+                _consentSaveState.value = AiAnalysisConsentSaveState.Failed
+            }
+        }
+    }
 
     private val _uiState =
         MutableStateFlow<CameraRecommendationUiState>(
@@ -90,6 +127,8 @@ class CameraRecommendationViewModel @Inject constructor(
 
     @MainThread
     fun onSnapshotReady(snapshot: RecommendationSnapshot) {
+        if (aiAnalysisPreference.value != AiAnalysisPreference.Enabled) return
+
         if (
             _manualTemplateState.value.template != null ||
             _manualTemplateState.value.isApplying ||
@@ -132,6 +171,8 @@ class CameraRecommendationViewModel @Inject constructor(
             ensureActive()
 
             val nextState = when (result) {
+                SceneRecommendationResult.SkippedByPreference -> CameraRecommendationUiState.Idle
+
                 is SceneRecommendationResult.Finished -> {
                     resolveFinished(
                         response = result.response,

@@ -28,8 +28,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.camera.CameraLens
+import com.hanseo.dearshot.data.local.AiAnalysisPreference
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
 import com.hanseo.dearshot.domain.feedback.FeedbackRecommendation
+import com.hanseo.dearshot.ui.camera.component.AiAnalysisConsentDialog
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureFeedbackHint
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureControls
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureErrorDialog
@@ -71,6 +73,17 @@ fun CameraScreen(
     )
     val recommendationViewModel: CameraRecommendationViewModel = hiltViewModel()
     val recommendationState by recommendationViewModel.uiState.collectAsStateWithLifecycle()
+    val aiAnalysisPreference by recommendationViewModel.aiAnalysisPreference
+        .collectAsStateWithLifecycle()
+    val consentSaveState by recommendationViewModel.consentSaveState
+        .collectAsStateWithLifecycle()
+    val isAiAnalysisEnabled = aiAnalysisPreference == AiAnalysisPreference.Enabled
+
+    LaunchedEffect(isAiAnalysisEnabled, cameraState.isBound) {
+        if (isAiAnalysisEnabled && cameraState.isBound) {
+            cameraState.session.resetRecommendation(onReset = {})
+        }
+    }
 
     val manualTemplateState by
         recommendationViewModel.manualTemplateState.collectAsStateWithLifecycle()
@@ -213,7 +226,7 @@ fun CameraScreen(
         isResettingRecommendation = false
     }
 
-    val initialScanStage = if (manualTemplateState.template != null) {
+    val initialScanStage = if (!isAiAnalysisEnabled || manualTemplateState.template != null) {
         null
     } else when (recommendationState) {
         CameraRecommendationUiState.Idle -> {
@@ -287,7 +300,7 @@ fun CameraScreen(
         }
     }
 
-    val isScanning = manualTemplateState.template == null && (
+    val isScanning = isAiAnalysisEnabled && manualTemplateState.template == null && (
         scanStage == CameraScanStage.RECOGNIZING ||
             scanStage == CameraScanStage.RECOMMENDING
         )
@@ -509,7 +522,8 @@ fun CameraScreen(
                             templateId = template.id,
                             templateVersion = template.version,
                             guideEnabled = showTemplateGuide && template.guide.type == "SVG_OVERLAY",
-                            recommendationAnalysisId = activeRecommendation?.response?.analysisId,
+                            recommendationAnalysisId = activeRecommendation?.response?.analysisId
+                                ?.takeIf { isAiAnalysisEnabled },
                         )
                     }
                     cameraState.capture(guide)
@@ -517,6 +531,14 @@ fun CameraScreen(
                 onSwitchCamera = cameraState::switchCamera,
             )
         }
+    }
+
+    if (aiAnalysisPreference == AiAnalysisPreference.NotDecided) {
+        AiAnalysisConsentDialog(
+            isSaving = consentSaveState == AiAnalysisConsentSaveState.Saving,
+            saveFailed = consentSaveState == AiAnalysisConsentSaveState.Failed,
+            onDecision = recommendationViewModel::saveAiAnalysisConsent,
+        )
     }
 
     if (cameraState.captureFailed) {

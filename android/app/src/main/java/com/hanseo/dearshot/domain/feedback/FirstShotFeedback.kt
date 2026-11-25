@@ -2,6 +2,7 @@ package com.hanseo.dearshot.domain.feedback
 
 import androidx.annotation.MainThread
 import com.hanseo.dearshot.data.device.AppInfoProvider
+import com.hanseo.dearshot.data.local.AiAnalysisPreferencesStore
 import com.hanseo.dearshot.data.local.photo.CapturedPhotoGuide
 import com.hanseo.dearshot.data.remote.ApiFailure
 import com.hanseo.dearshot.data.remote.ApiResult
@@ -57,6 +58,7 @@ class FirstShotFeedback @Inject constructor(
     private val uploadRepository: UploadRepository,
     private val api: PhotoFeedbackApi,
     private val appInfoProvider: AppInfoProvider,
+    private val aiAnalysisPreferencesStore: AiAnalysisPreferencesStore,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _requests =
@@ -68,23 +70,31 @@ class FirstShotFeedback @Inject constructor(
         if (guide == null || !guide.guideEnabled) return
         val analysisId = guide.recommendationAnalysisId ?: return
         val recommendation = FeedbackRecommendation(analysisId, guide.templateId, guide.templateVersion)
-        if (recommendation in _requests.value) return
-
-        val photoId = file.nameWithoutExtension
-        setState(recommendation, photoId, FirstShotFeedbackState.Requesting)
         scope.launch {
+            if (!aiAnalysisPreferencesStore.isEnabled()) return@launch
+            if (recommendation in _requests.value) return@launch
+
+            val photoId = file.nameWithoutExtension
+            setState(recommendation, photoId, FirstShotFeedbackState.Requesting)
+
             val result = when (val upload = uploadRepository.uploadFeedbackPhoto(file)) {
                 is ApiResult.Failure -> upload
-                is ApiResult.Success -> apiCall {
-                    api.create(
-                        idempotencyKey = photoId,
-                        request = PhotoFeedbackRequest(
-                            uploadId = upload.data.uploadId,
-                            locale = appInfoProvider.getLocale(),
-                            template = PhotoFeedbackTemplate(guide.templateId, guide.templateVersion),
-                            capture = upload.data.captureMetadata(guide.guideEnabled),
-                        ),
-                    )
+                is ApiResult.Success -> {
+                    if (!aiAnalysisPreferencesStore.isEnabled()) {
+                        _requests.update { it - recommendation }
+                        return@launch
+                    }
+                    apiCall {
+                        api.create(
+                            idempotencyKey = photoId,
+                            request = PhotoFeedbackRequest(
+                                uploadId = upload.data.uploadId,
+                                locale = appInfoProvider.getLocale(),
+                                template = PhotoFeedbackTemplate(guide.templateId, guide.templateVersion),
+                                capture = upload.data.captureMetadata(guide.guideEnabled),
+                            ),
+                        )
+                    }
                 }
             }
             val state = when (result) {

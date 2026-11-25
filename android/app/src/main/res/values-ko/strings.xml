@@ -156,4 +156,9 @@
     <string name="camera_feedback_improve_lighting">인물이 빛을 향해 몸을 살짝 돌리게 해보세요.</string>
     <string name="camera_feedback_soften_expression">인물에게 표정을 조금 풀어달라고 해보세요.</string>
     <string name="camera_feedback_keep_current">이 구도 그대로 좋아요.</string>
+    <string name="camera_ai_consent_title">AI 촬영 도움을 사용할까요?</string>
+    <string name="camera_ai_consent_body">구도를 추천할 때 카메라 장면 한 장을, 촬영 팁을 줄 때 추천 가이드를 켜고 찍은 첫 사진을 서버로 보내 분석해요. 건너뛰어도 직접 구도를 고르고 사진을 찍을 수 있어요.</string>
+    <string name="camera_ai_consent_enable">AI 분석 켜기</string>
+    <string name="camera_ai_consent_skip">지금은 건너뛰기</string>
+    <string name="camera_ai_consent_save_failed">선택을 저장하지 못했어요. 다시 시도해 주세요.</string>
 </resources>

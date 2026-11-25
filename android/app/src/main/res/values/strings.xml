@@ -156,4 +156,9 @@
     <string name="camera_feedback_improve_lighting">Turn the subject toward the light.</string>
     <string name="camera_feedback_soften_expression">Ask the subject to relax their expression.</string>
     <string name="camera_feedback_keep_current">This composition looks good as it is.</string>
+    <string name="camera_ai_consent_title">Use AI camera assistance?</string>
+    <string name="camera_ai_consent_body">DearShot sends a camera frame to the server to recommend a composition and the first photo you take with a recommended guide to suggest a tip. You can still choose a guide and take photos if you skip.</string>
+    <string name="camera_ai_consent_enable">Enable AI analysis</string>
+    <string name="camera_ai_consent_skip">Skip for now</string>
+    <string name="camera_ai_consent_save_failed">Could not save your choice. Try again.</string>
 </resources>

@@ -1,7 +1,7 @@
 package com.hanseo.dearshot.domain.recommendation
 
-import android.system.Os.poll
 import com.hanseo.dearshot.analysis.recommendation.RecommendationSnapshot
+import com.hanseo.dearshot.data.local.AiAnalysisPreferencesStore
 import com.hanseo.dearshot.data.remote.ApiFailure
 import com.hanseo.dearshot.data.remote.ApiResult
 import com.hanseo.dearshot.data.remote.scene.SceneAnalysisRequestMapper
@@ -15,6 +15,8 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 sealed interface SceneRecommendationResult {
+    data object SkippedByPreference : SceneRecommendationResult
+
     data class Finished(
         val response: SceneAnalysisStatusResponse
     ) : SceneRecommendationResult
@@ -31,13 +33,18 @@ sealed interface SceneRecommendationResult {
 class RequestSceneRecommendationUseCase @Inject constructor(
     private val uploadRepository: UploadRepository,
     private val sceneAnalysisRepository: SceneAnalysisRepository,
-    private val requestMapper: SceneAnalysisRequestMapper
+    private val requestMapper: SceneAnalysisRequestMapper,
+    private val aiAnalysisPreferencesStore: AiAnalysisPreferencesStore,
 ) {
     suspend fun request(
         snapshot: RecommendationSnapshot,
         sceneRevision: Int,
         locale: String
     ) : SceneRecommendationResult {
+        if (!aiAnalysisPreferencesStore.isEnabled()) {
+            return SceneRecommendationResult.SkippedByPreference
+        }
+
         val upload = when(
             val result = uploadRepository.uploadScreenSnapshot(snapshot)
         ) {
@@ -53,6 +60,10 @@ class RequestSceneRecommendationUseCase @Inject constructor(
             sceneRevision = sceneRevision,
             locale = locale
         )
+
+        if (!aiAnalysisPreferencesStore.isEnabled()) {
+            return SceneRecommendationResult.SkippedByPreference
+        }
 
         val analysis = when(
             val result = sceneAnalysisRepository.create(
