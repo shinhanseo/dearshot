@@ -5,10 +5,13 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,11 +25,15 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -34,10 +41,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.ui.theme.DearShotTheme
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
 
 @Composable
 fun CameraTopBar(
@@ -55,6 +68,9 @@ fun CameraTopBar(
     onNextRecommendation: () -> Unit = {},
     thumbnailUrl: String? = null,
     onExampleClick: () -> Unit = {},
+    showThumbnail: Boolean = true,
+    showThumbnailImage: Boolean = true,
+    onThumbnailCenterChanged: ((Offset) -> Unit)? = null,
 ) {
     val showNavigation = recommendationCount > 1
 
@@ -187,20 +203,55 @@ fun CameraTopBar(
                     )
                 }
 
-                if (!thumbnailUrl.isNullOrBlank()) {
+                if (onThumbnailCenterChanged != null) {
+                    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                    val halfButtonWidth = with(LocalDensity.current) { 24.dp.toPx() }
+                    // Measure the final slot center even while the slot is closed.
+                    Spacer(
+                        Modifier.width(0.dp).height(48.dp)
+                            .onGloballyPositioned { coordinates ->
+                                onThumbnailCenterChanged(
+                                    coordinates.localToRoot(
+                                        Offset(
+                                            x = if (isRtl) -halfButtonWidth else halfButtonWidth,
+                                            y = coordinates.size.height / 2f,
+                                        ),
+                                    ),
+                                )
+                            },
+                    )
+                }
+
+                AnimatedVisibility(
+                    visible = showThumbnail && !thumbnailUrl.isNullOrBlank(),
+                    enter = expandHorizontally(
+                        expandFrom = Alignment.Start,
+                        animationSpec = tween(
+                            durationMillis = CAMERA_EXAMPLE_DOCK_DURATION_MS,
+                            easing = FastOutSlowInEasing,
+                        ),
+                    ),
+                    exit = shrinkHorizontally(
+                        shrinkTowards = Alignment.Start,
+                        animationSpec = tween(durationMillis = 180),
+                    ),
+                ) {
                     IconButton(
                         onClick = onExampleClick,
-                        enabled = !isSwitching,
+                        enabled = showThumbnail && showThumbnailImage && !isSwitching,
                         modifier = Modifier.size(48.dp),
                     ) {
                         AsyncImage(
                             model = thumbnailUrl,
-                            contentDescription = stringResource(
-                                R.string.camera_open_template_example,
-                            ),
+                            contentDescription = if (showThumbnailImage) {
+                                stringResource(R.string.camera_open_template_example)
+                            } else {
+                                null
+                            },
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .size(28.dp)
+                                .alpha(if (showThumbnailImage) 1f else 0f)
                                 .clip(RoundedCornerShape(6.dp)),
                         )
                     }

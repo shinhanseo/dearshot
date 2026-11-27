@@ -16,11 +16,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -35,6 +40,7 @@ import com.hanseo.dearshot.ui.camera.component.AiAnalysisConsentDialog
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureFeedbackHint
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureControls
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureErrorDialog
+import com.hanseo.dearshot.ui.camera.component.CameraExampleIntro
 import com.hanseo.dearshot.ui.camera.component.CameraPermissionContent
 import com.hanseo.dearshot.ui.camera.component.CameraPreview
 import com.hanseo.dearshot.ui.camera.component.CameraRecommendationBanner
@@ -315,8 +321,30 @@ fun CameraScreen(
         }
     }
 
+    var presentedAnalysisId by rememberSaveable { mutableStateOf<String?>(null) }
+    var thumbnailCenter by remember { mutableStateOf<Offset?>(null) }
+    var screenOrigin by remember { mutableStateOf<Offset?>(null) }
+    val introRecommendation = activeRecommendation?.takeIf {
+        isAiAnalysisEnabled && permissionState.isGranted && !isScanning &&
+            it.selectedIndex == 0 && !it.isSwitching &&
+            it.response.analysisId != presentedAnalysisId
+    }
+    val introTemplate = introRecommendation?.template?.takeIf {
+        it.previewUrl.isNotBlank() && it.thumbnailUrl.isNotBlank()
+    }
+    val introAnalysisId = introRecommendation?.response?.analysisId
+    var isDockingExample by remember(introAnalysisId) { mutableStateOf(false) }
+
+    LaunchedEffect(activeRecommendation?.response?.analysisId, activeRecommendation?.selectedIndex) {
+        activeRecommendation?.takeIf { it.selectedIndex != 0 }?.let {
+            presentedAnalysisId = it.response.analysisId
+        }
+    }
+
     Surface(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().onGloballyPositioned {
+            screenOrigin = it.positionInRoot()
+        },
         color = MaterialTheme.colorScheme.background,
     ) {
         Column(
@@ -329,6 +357,9 @@ fun CameraScreen(
                     ?.takeUnless { isScanning },
                 thumbnailUrl = recommendedTemplate?.thumbnailUrl
                     ?.takeUnless { isScanning },
+                showThumbnail = introTemplate == null || isDockingExample,
+                showThumbnailImage = introTemplate == null,
+                onThumbnailCenterChanged = { thumbnailCenter = it },
                 onExampleClick = { showCurrentTemplateExample = true },
                 flashEnabled = cameraState.flashEnabled,
                 flashAvailable =
@@ -529,6 +560,19 @@ fun CameraScreen(
                 },
                 onSwitchCamera = cameraState::switchCamera,
             )
+        }
+
+        if (introTemplate != null && introAnalysisId != null) {
+            val center = thumbnailCenter
+            val origin = screenOrigin
+            key(introAnalysisId, introTemplate.id, introTemplate.version) {
+                CameraExampleIntro(
+                    previewUrl = introTemplate.previewUrl,
+                    destination = if (center != null && origin != null) center - origin else null,
+                    onDockingStarted = { isDockingExample = true },
+                    onFinished = { presentedAnalysisId = introAnalysisId },
+                )
+            }
         }
     }
 
