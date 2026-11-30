@@ -551,7 +551,7 @@ fun CameraScreen(
                         CapturedPhotoGuide(
                             templateId = template.id,
                             templateVersion = template.version,
-                            guideEnabled = showTemplateGuide && template.guide.type == "SVG_OVERLAY",
+                            guideEnabled = showTemplateGuide && template.guide.isSupportedOverlay,
                             recommendationAnalysisId = activeRecommendation?.response?.analysisId
                                 ?.takeIf { isAiAnalysisEnabled },
                         )

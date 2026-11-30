@@ -22,4 +22,7 @@ data class TemplateGuideResponse(
     val coordinateSpace: String,
     val referenceWidth: Int,
     val referenceHeight: Int,
-)
+) {
+    val isSupportedOverlay: Boolean
+        get() = type == "SVG_OVERLAY" || type == "RASTER_OVERLAY"
+}

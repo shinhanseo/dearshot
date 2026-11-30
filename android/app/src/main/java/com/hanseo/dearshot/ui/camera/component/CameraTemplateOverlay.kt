@@ -13,7 +13,7 @@ fun CameraTemplateOverlay(
     guide: TemplateGuideResponse,
     modifier: Modifier = Modifier,
 ) {
-    if (guide.type != "SVG_OVERLAY") return
+    if (!guide.isSupportedOverlay) return
 
     AsyncImage(
         model = guide.assetUrl,
