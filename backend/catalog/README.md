@@ -106,3 +106,31 @@ the earlier catalogs to select v5 for these templates.
 ```sh
 docker compose exec -T api npm run catalog:import -- catalog/thin-guides-v5.json
 ```
+
+## Translucent avatar guides (2026-11-27)
+
+`avatar-guides-v7.json` adds a transparent 9:16 PNG guide to each of the 60
+curated compositions. Guides use the catalog previews as the reference for
+pose, framing and placement. The PNGs carry their own opacity and retain the
+full frame. The app displays them as fixed overlays.
+
+Import after the earlier catalogs. Use an Android build that supports
+`RASTER_OVERLAY` to review them on a device.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/avatar-guides-v7.json
+```
+
+## Revised avatar poses (2026-11-27)
+
+`avatar-guides-v8.json` updates 39 guides with individually generated 3D-style
+PNG avatars. The seated café guides include
+the legs hidden by furniture in the source photos. Distant figures keep
+their position in the composition, with a larger guide for the flower field
+so the pose can still be followed.
+
+Import v8 after v7 to make the revised poses current.
+
+```sh
+docker compose exec -T api npm run catalog:import -- catalog/avatar-guides-v8.json
+```

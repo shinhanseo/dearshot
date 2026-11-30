@@ -1,0 +1,3033 @@
+{
+  "catalogVersion": "avatar-guides-2026-11-27-v8",
+  "scenes": [
+    {
+      "key": "cafe",
+      "active": true,
+      "thumbnailPath": "templates/cafe-terrace-relax/v1/thumbnail.webp",
+      "sortOrder": 2,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "카페"
+        },
+        "en-US": {
+          "displayName": "Cafe"
+        }
+      }
+    },
+    {
+      "key": "flower-greenhouse",
+      "active": true,
+      "thumbnailPath": "templates/flower-sky/v4/thumbnail.webp",
+      "sortOrder": 5,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "꽃밭 · 온실"
+        },
+        "en-US": {
+          "displayName": "Flower field & greenhouse"
+        }
+      }
+    },
+    {
+      "key": "hanok-alley",
+      "active": true,
+      "thumbnailPath": "templates/hanok-door-porch/v4/thumbnail.webp",
+      "sortOrder": 6,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "한옥 · 골목"
+        },
+        "en-US": {
+          "displayName": "Hanok & traditional alley"
+        }
+      }
+    },
+    {
+      "key": "stairs-architecture",
+      "active": true,
+      "thumbnailPath": "templates/stairs-seated-high-angle/v4/thumbnail.webp",
+      "sortOrder": 7,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "계단 · 건축"
+        },
+        "en-US": {
+          "displayName": "Stairs & architecture"
+        }
+      }
+    },
+    {
+      "key": "green-space",
+      "active": true,
+      "thumbnailPath": "templates/green-picnic-pause/v1/thumbnail.webp",
+      "sortOrder": 3,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "공원 · 초록 공간"
+        },
+        "en-US": {
+          "displayName": "Green space"
+        }
+      }
+    },
+    {
+      "key": "library",
+      "active": true,
+      "sortOrder": 8,
+      "thumbnailPath": "templates/library-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "서점 · 도서관"
+        },
+        "en-US": {
+          "displayName": "Bookstore & library"
+        }
+      }
+    },
+    {
+      "key": "museum",
+      "active": true,
+      "sortOrder": 9,
+      "thumbnailPath": "templates/museum-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "미술관 · 전시실"
+        },
+        "en-US": {
+          "displayName": "Museum & gallery"
+        }
+      }
+    },
+    {
+      "key": "greenhouse",
+      "active": true,
+      "sortOrder": 10,
+      "thumbnailPath": "templates/greenhouse-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "실내 온실"
+        },
+        "en-US": {
+          "displayName": "Indoor greenhouse"
+        }
+      }
+    },
+    {
+      "key": "urban-street",
+      "active": true,
+      "thumbnailPath": "templates/urban-alley-look-back/v1/thumbnail.webp",
+      "sortOrder": 4,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "거리 · 도시 공간"
+        },
+        "en-US": {
+          "displayName": "Urban street"
+        }
+      }
+    },
+    {
+      "key": "waterfront",
+      "active": true,
+      "thumbnailPath": "templates/shoreline-sunset-walk/v1/thumbnail.webp",
+      "sortOrder": 1,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "바다 · 물가"
+        },
+        "en-US": {
+          "displayName": "Waterfront"
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "cafe-terrace-relax",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 1,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/cafe-terrace-relax/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-terrace-relax/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-terrace-relax/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.341111,
+                "top": 0.31125,
+                "right": 0.981111,
+                "bottom": 0.969375
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "테라스의 여유",
+              "summary": "인물은 오른쪽, 테이블과 전망은 왼쪽에 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 오른쪽에 두고 왼쪽에 테이블과 풍경을 남기세요."
+                },
+                {
+                  "order": 2,
+                  "text": "앉은 눈높이에서 편하게 기대는 모습을 담으세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Terrace pause",
+              "summary": "Frame them right, with the table and view left.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject on the right with the table and view on the left."
+                },
+                {
+                  "order": 2,
+                  "text": "Shoot at seated eye level while the subject leans back."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-window-look-back",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 2,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/cafe-window-look-back/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-window-look-back/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-window-look-back/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.21,
+                "top": 0.18125,
+                "right": 0.98,
+                "bottom": 0.96875
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "창가에서 돌아보기",
+              "summary": "창빛이 비치는 얼굴과 어깨를 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "창가 쪽으로 앉고 어깨 너머로 카메라를 보세요."
+                },
+                {
+                  "order": 2,
+                  "text": "창틀은 세로로, 테이블은 사선으로 담으세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Window look-back",
+              "summary": "Frame their face and shoulder in window light.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Sit toward the window and look back over your shoulder."
+                },
+                {
+                  "order": 2,
+                  "text": "Keep the window vertical and the counter diagonal."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-brunch-high-angle",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 4,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/cafe-brunch-high-angle/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-brunch-high-angle/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-brunch-high-angle/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.106667,
+                "top": 0.051875,
+                "right": 0.852222,
+                "bottom": 0.96
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "테이블 위의 브런치",
+              "summary": "서서 테이블과 인물을 비스듬히 내려다보세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "서 있는 높이에서 아래로 비스듬히 촬영하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "얼굴은 왼쪽 위, 음료와 접시는 오른쪽 아래에 배치하세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Brunch from above",
+              "summary": "Shoot diagonally down over the table.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Photograph diagonally downward from a standing position."
+                },
+                {
+                  "order": 2,
+                  "text": "Keep the face upper left and brunch lower right."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-through-window",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 5,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/cafe-through-window/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-through-window/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-through-window/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.451111,
+                "top": 0.32125,
+                "right": 0.948889,
+                "bottom": 0.91875
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "유리창 너머",
+              "summary": "유리 너머로 인물을 화면 오른쪽에 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "창밖에서 유리 너머 인물을 오른쪽에 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "반사는 여백에 두고 얼굴이 잘 보이는 위치를 찾으세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Through the window",
+              "summary": "Frame them on the right through the glass.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Photograph through the window with the subject on the right."
+                },
+                {
+                  "order": 2,
+                  "text": "Keep reflections in the empty space and the face readable."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-sky",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 133,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/flower-sky/v4/preview.webp",
+          "thumbnailPath": "templates/flower-sky/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-sky/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.463333,
+                "top": 0.56875,
+                "right": 0.581111,
+                "bottom": 0.714375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "하늘 아래 꽃밭",
+              "summary": "하늘을 넓게 남기고 인물을 아래에 작게 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "하늘을 넓게 두고 인물을 아래쪽에 작게 배치하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Flowers beneath the sky",
+              "summary": "Leave more sky and frame them small near the bottom.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Leave a broad sky and place the subject small near the bottom."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-foreground",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 134,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/flower-foreground/v4/preview.webp",
+          "thumbnailPath": "templates/flower-foreground/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-foreground/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.356667,
+                "top": 0.089375,
+                "right": 0.754444,
+                "bottom": 0.925625
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "꽃 너머의 시선",
+              "summary": "꽃을 앞쪽에 두고 얼굴에 초점을 맞추세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "꽃을 전경에 두고 얼굴에 초점을 맞추세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Beyond the flowers",
+              "summary": "Keep flowers in front and focus on their face.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Focus on the face with flowers in the foreground."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-arches",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 136,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/greenhouse-arches/v4/preview.webp",
+          "thumbnailPath": "templates/greenhouse-arches/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-arches/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.406667,
+                "top": 0.405625,
+                "right": 0.6,
+                "bottom": 0.77625
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "온실 아치의 중심",
+              "summary": "통로 중앙에 전신을 두고 아치를 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "온실 통로의 중심에 서서 아치가 이어지게 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Under glass arches",
+              "summary": "Center their full body beneath the arches.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stand in the aisle center beneath the repeating arches."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-leaf-frame",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 137,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/greenhouse-leaf-frame/v4/preview.webp",
+          "thumbnailPath": "templates/greenhouse-leaf-frame/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-leaf-frame/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.431111,
+                "top": 0.24625,
+                "right": 0.748889,
+                "bottom": 0.96375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "잎 사이로 돌아보기",
+              "summary": "잎을 화면 가장자리에 두고 돌아보는 얼굴을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "큰 잎을 화면 가장자리에 걸치고 어깨 너머로 돌아보세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Framed by leaves",
+              "summary": "Frame their turned face between the leaves.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the edge with a leaf and look back over the shoulder."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-door-porch",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 139,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/hanok-door-porch/v4/preview.webp",
+          "thumbnailPath": "templates/hanok-door-porch/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-door-porch/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.271111,
+                "top": 0.409375,
+                "right": 0.734444,
+                "bottom": 0.71
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "문틀 속 마루",
+              "summary": "문틀 안에 옆으로 앉은 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "문틀을 전경에 두고 마루에 옆으로 앉으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Porch within a doorway",
+              "summary": "Frame the side-seated pose inside the doorway.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the porch with a doorway and sit sideways."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-alley-turn",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 140,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/hanok-alley-turn/v4/preview.webp",
+          "thumbnailPath": "templates/hanok-alley-turn/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-alley-turn/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.48,
+                "top": 0.339375,
+                "right": 0.652222,
+                "bottom": 0.706875
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "담장길에서 돌아보기",
+              "summary": "담장을 따라 뻗은 골목과 돌아보는 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "담장의 선이 이어지게 두고 걸으며 돌아보세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A turn along the wall",
+              "summary": "Frame the look-back with the wall leading into the alley.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Let the wall lead into the frame and glance back while walking."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-colonnade",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 141,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 3
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/hanok-colonnade/v4/preview.webp",
+          "thumbnailPath": "templates/hanok-colonnade/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-colonnade/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.593333,
+                "top": 0.530625,
+                "right": 0.672222,
+                "bottom": 0.66
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "기둥 사이의 여백",
+              "summary": "기둥 사이에 인물을 작게 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "반복되는 기둥 사이에 인물을 작게 배치하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Between the columns",
+              "summary": "Frame them small between the columns.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place a small subject between the repeating columns."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-leaf-portrait",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 143,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/hanok-leaf-portrait/v4/preview.webp",
+          "thumbnailPath": "templates/hanok-leaf-portrait/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-leaf-portrait/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.335556,
+                "top": 0.155,
+                "right": 0.716667,
+                "bottom": 0.959375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "처마 아래의 시선",
+              "summary": "앞쪽에 잎을 두고 얼굴 뒤로 기와를 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "전경의 나뭇잎과 뒤쪽 기와를 함께 흐리게 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A glance beneath the eaves",
+              "summary": "Frame their face with leaves in front and tiles behind.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Use soft foreground leaves and tiled roofs behind the subject."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-eaves-shadow",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 144,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 6
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/hanok-eaves-shadow/v4/preview.webp",
+          "thumbnailPath": "templates/hanok-eaves-shadow/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-eaves-shadow/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.758889,
+                "top": 0.4625,
+                "right": 0.897778,
+                "bottom": 0.71
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "처마와 그림자",
+              "summary": "처마와 기둥을 담고 인물을 한쪽에 두세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "처마와 기둥을 크게 넣고 인물을 벽 한쪽에 두세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Eaves and shadows",
+              "summary": "Include the eaves and post, with the subject to one side.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame with eaves and a post, placing the subject to one side."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-look-back",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 146,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/stairs-look-back/v4/preview.webp",
+          "thumbnailPath": "templates/stairs-look-back/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-look-back/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.375556,
+                "top": 0.30375,
+                "right": 0.577778,
+                "bottom": 0.68375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "계단에서 돌아보기",
+              "summary": "위쪽 층계참에서 내려오는 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "위쪽 계단에서 내려가는 인물을 비스듬히 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Stairway look-back",
+              "summary": "Shoot from the landing above as they walk down.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Photograph from the upper landing as the subject walks down."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-zigzag",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 147,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 3
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/stairs-zigzag/v4/preview.webp",
+          "thumbnailPath": "templates/stairs-zigzag/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-zigzag/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.374444,
+                "top": 0.43875,
+                "right": 0.527778,
+                "bottom": 0.674375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "난간 사이의 기하학",
+              "summary": "위에서 난간 사이에 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "위층에서 난간의 지그재그 사이에 인물을 배치하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Among zigzag rails",
+              "summary": "From above, frame them between the railings.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "From an upper landing, frame the subject between zigzag rails."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture-curve",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 148,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/architecture-curve/v4/preview.webp",
+          "thumbnailPath": "templates/architecture-curve/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/architecture-curve/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.461111,
+                "top": 0.293125,
+                "right": 0.794444,
+                "bottom": 0.69625
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "곡선을 따라 서기",
+              "summary": "낮은 위치에서 곡면 벽과 하늘을 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "낮은 위치에서 곡선 벽과 하늘을 함께 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Along the curve",
+              "summary": "Shoot low to include the curved wall and sky.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Shoot from below with the curved wall and sky in view."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-upward-turn",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 149,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/stairs-upward-turn/v4/preview.webp",
+          "thumbnailPath": "templates/stairs-upward-turn/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-upward-turn/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.428889,
+                "top": 0.255,
+                "right": 0.726667,
+                "bottom": 0.79875
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "오르다 돌아본 순간",
+              "summary": "반복되는 계단과 돌아보는 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "계단의 반복선을 살리고 올라가다 돌아보세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Turning on the steps",
+              "summary": "Include the repeating steps and their look back.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Keep the repeating steps and turn back while walking up."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture-light-arch",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 150,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 6
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/architecture-light-arch/v4/preview.webp",
+          "thumbnailPath": "templates/architecture-light-arch/v4/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/architecture-light-arch/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.413333,
+                "top": 0.570625,
+                "right": 0.484444,
+                "bottom": 0.685
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "빛이 드는 큰 아치",
+              "summary": "아치를 넓게 담고 빛 속 인물을 작게 두세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "큰 아치를 넓게 담고 빛이 드는 쪽에 인물을 작게 두세요."
+                },
+                {
+                  "order": 2,
+                  "text": "가이드의 인물 위치와 주변 공간의 선을 함께 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A sunlit arch",
+              "summary": "Frame the arch wide, with a small figure in the light.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the large arch and place a small subject in the light."
+                },
+                {
+                  "order": 2,
+                  "text": "Align both the subject position and the surrounding structural lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-garden-arch",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 3,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 3
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/green-garden-arch/v1/preview.webp",
+          "thumbnailPath": "templates/green-garden-arch/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-garden-arch/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.24,
+                "top": 0.380625,
+                "right": 0.532222,
+                "bottom": 0.91625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "정원 아치 아래",
+              "summary": "정원 아치 안에 머리부터 발끝까지 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "아치 안쪽에 인물을 세우고 발끝까지 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "아치의 곡선과 길이 인물 주변을 감싸도록 맞추세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Garden arch",
+              "summary": "Fit their full body inside the garden arch.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the full body inside the garden arch."
+                },
+                {
+                  "order": 2,
+                  "text": "Use the arch and path to frame the subject."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-hedge-look-back",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 4,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/green-hedge-look-back/v1/preview.webp",
+          "thumbnailPath": "templates/green-hedge-look-back/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-hedge-look-back/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.482222,
+                "top": 0.238125,
+                "right": 0.856667,
+                "bottom": 0.965625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "초록빛 어깨 너머",
+              "summary": "인물은 오른쪽에 두고 왼쪽에 초록 배경을 남기세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 오른쪽에 두고 왼쪽에 초록 여백을 남기세요."
+                },
+                {
+                  "order": 2,
+                  "text": "어깨 너머로 돌아보며 머리카락을 가볍게 정리하세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Green look-back",
+              "summary": "Frame them right and leave greenery on the left.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Keep the subject on the right with greenery on the left."
+                },
+                {
+                  "order": 2,
+                  "text": "Look back over the shoulder and lightly touch the hair."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-tree-lean",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 5,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/green-tree-lean/v1/preview.webp",
+          "thumbnailPath": "templates/green-tree-lean/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-tree-lean/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.085556,
+                "top": 0.25875,
+                "right": 0.498889,
+                "bottom": 0.90625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "나무에 기대어",
+              "summary": "왼쪽 나무 옆에 인물을 두고 오른쪽 잔디를 남기세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 왼쪽 나무 옆에 두고 오른쪽 잔디를 넓게 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "어깨를 가볍게 기대고 발목을 편하게 교차하세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Beside the tree",
+              "summary": "Frame them by the left tree, with lawn on the right.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject beside the left tree with open lawn on the right."
+                },
+                {
+                  "order": 2,
+                  "text": "Lean a shoulder lightly and cross the ankles comfortably."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-01",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 200,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/library-01/v1/preview.webp",
+          "thumbnailPath": "templates/library-01/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-01/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.413333,
+                "top": 0.66,
+                "right": 0.547778,
+                "bottom": 0.9225
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "책장 사이 작은 인물",
+              "summary": "책장을 좌우 대칭으로 담고 인물을 작게 두세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "책장을 대칭으로 담고 인물을 아래쪽에 작게 배치하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Small between the shelves",
+              "summary": "Frame the shelves symmetrically with a small subject.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the shelves symmetrically with a small subject near the bottom."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-02",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 201,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/library-02/v1/preview.webp",
+          "thumbnailPath": "templates/library-02/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-02/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.15,
+                "top": 0.161875,
+                "right": 0.768889,
+                "bottom": 0.915625
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "책을 고르는 순간",
+              "summary": "책장과 책을 향해 뻗은 손을 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "책장 옆에 서서 눈높이에 있는 책을 고르는 순간을 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Choosing a book",
+              "summary": "Include the shelf and the hand reaching for a book.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stand beside a shelf and reach for a book at eye level."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-05",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 204,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/library-05/v1/preview.webp",
+          "thumbnailPath": "templates/library-05/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-05/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.26,
+                "top": 0.284375,
+                "right": 0.645556,
+                "bottom": 0.90125
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "서가를 걷다 돌아보기",
+              "summary": "휘어진 책장과 돌아보는 인물을 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "서가의 곡선을 배경으로 안전한 통로에서 걸으며 돌아보세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A look back among books",
+              "summary": "Frame their look back with the curved shelves.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk along the safe aisle and look back against the curved shelves."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-06",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 205,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 6
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/library-06/v1/preview.webp",
+          "thumbnailPath": "templates/library-06/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-06/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.276667,
+                "top": 0.205625,
+                "right": 0.92,
+                "bottom": 0.94875
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "긴 독서 테이블",
+              "summary": "긴 테이블 끝에 앉은 인물을 배치하세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "긴 독서 테이블의 사선을 살려 앉아서 읽는 모습을 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "At the reading table",
+              "summary": "Use the long table to lead toward the seated reader.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Use the long table as a leading line toward a seated reader."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-01",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 206,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/museum-01/v1/preview.webp",
+          "thumbnailPath": "templates/museum-01/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-01/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.742222,
+                "top": 0.591875,
+                "right": 0.894444,
+                "bottom": 0.92
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "작품 옆의 여백",
+              "summary": "작품과 전신 사이에 여백을 남기세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "작품과 인물 사이에 여백을 두고 전신을 작게 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Space beside the artwork",
+              "summary": "Leave space between the artwork and their full body.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Leave space between the artwork and a small full-body subject."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-02",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 207,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/museum-02/v1/preview.webp",
+          "thumbnailPath": "templates/museum-02/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-02/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.161111,
+                "top": 0.388125,
+                "right": 0.336667,
+                "bottom": 0.8875
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "조각과 마주보기",
+              "summary": "조각상과 인물 옆모습 사이에 간격을 두세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "조각에 손대지 않고 거리를 둔 채 옆모습을 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Facing a sculpture",
+              "summary": "Leave space between their profile and the sculpture.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Photograph a side profile at a respectful distance without touching the sculpture."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-04",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 209,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/museum-04/v1/preview.webp",
+          "thumbnailPath": "templates/museum-04/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-04/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.472222,
+                "top": 0.3025,
+                "right": 0.825556,
+                "bottom": 0.799375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "빛을 따라 걷기",
+              "summary": "벽에 떨어진 빛과 걷는 인물을 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "벽에 드리운 빛과 그림자를 살리고 자연스러운 걸음을 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Walking through the light",
+              "summary": "Frame their stride against the light on the wall.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Use the wall light and shadows to frame a natural stride."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-05",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 210,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/museum-05/v1/preview.webp",
+          "thumbnailPath": "templates/museum-05/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-05/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.455556,
+                "top": 0.520625,
+                "right": 0.576667,
+                "bottom": 0.745625
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "문틀 너머의 인물",
+              "summary": "겹쳐 보이는 문틀 사이에 인물을 작게 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "문틀이 겹쳐 보이도록 정렬하고 인물을 가운데에 작게 두세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Through the gallery doors",
+              "summary": "Center a small figure inside the repeated doorways.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Align the repeated doorways around a small centered subject."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-06",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 211,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 6
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/museum-06/v1/preview.webp",
+          "thumbnailPath": "templates/museum-06/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-06/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.265556,
+                "top": 0.52,
+                "right": 0.585556,
+                "bottom": 0.90125
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "곡선 아래 한 걸음",
+              "summary": "곡선 계단 아래에 걷는 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "곡선 계단을 크게 담고 아래 공간을 걷는 인물을 배치하세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Beneath the curve",
+              "summary": "Frame the walking subject beneath the curved stairs.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the sweeping staircase above a person walking beneath it."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-01",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 212,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/greenhouse-01/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-01/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-01/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.321111,
+                "top": 0.3325,
+                "right": 0.65,
+                "bottom": 0.8825
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "유리 아치의 중심",
+              "summary": "유리 아치 중앙에 전신을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "유리 아치가 대칭이 되도록 통로 중앙에서 전신을 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Under the glass arches",
+              "summary": "Center their full body under the glass arches.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Frame the full body centrally beneath symmetrical glass arches."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-05",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 216,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/greenhouse-05/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-05/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-05/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.356667,
+                "top": 0.221875,
+                "right": 0.781111,
+                "bottom": 0.894375
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "초록 통로 걷기",
+              "summary": "유리 지붕과 길을 남기고 걷는 인물을 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "유리 지붕과 통로를 함께 담으며 자연스럽게 걸어오세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Walking among green leaves",
+              "summary": "Include the glass roof and path as they walk toward you.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk naturally toward the camera with the glass roof and path visible."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-06",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 217,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 6
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/greenhouse-06/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-06/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-06/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              },
+              "targetSubjectBox": {
+                "left": 0.43,
+                "top": 0.186875,
+                "right": 0.7,
+                "bottom": 0.751875
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "유리문 옆 햇살",
+              "summary": "유리문 옆 전신과 길게 드리운 그림자를 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "유리문 옆에 옆으로 서서 햇빛과 긴 그림자를 함께 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "실선에 인물의 자세를, 점선에 주변 공간의 선을 맞춰보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Sunlight beside the glass door",
+              "summary": "Frame their full body and long shadow by the door.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stand side-on by the glass door with sunlight and a long shadow."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the pose to the solid guide and the surroundings to the dashed lines."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-alley-look-back",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 1,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 1
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/urban-alley-look-back/v1/preview.webp",
+          "thumbnailPath": "templates/urban-alley-look-back/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-alley-look-back/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.665556,
+                "top": 0.29125,
+                "right": 0.948889,
+                "bottom": 0.919375
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "골목에서 돌아보기",
+              "summary": "인물을 오른쪽에 두고 왼쪽 골목을 깊게 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 오른쪽에 두고 골목의 깊이를 왼쪽에 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "걸어가다가 어깨 너머로 카메라를 돌아보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Alley look-back",
+              "summary": "Frame them right and leave the alley open on the left.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject on the right with alley depth on the left."
+                },
+                {
+                  "order": 2,
+                  "text": "Look back over the shoulder while walking away."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-crosswalk-step",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 2,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/urban-crosswalk-step/v1/preview.webp",
+          "thumbnailPath": "templates/urban-crosswalk-step/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-crosswalk-step/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.243333,
+                "top": 0.315625,
+                "right": 0.548889,
+                "bottom": 0.855
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "횡단보도의 한 걸음",
+              "summary": "발끝까지 담고 횡단보도는 사선으로 배치하세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "발끝까지 담고 횡단보도의 사선을 살리세요."
+                },
+                {
+                  "order": 2,
+                  "text": "보행 신호에 맞춰 자연스럽게 걷는 순간을 촬영하세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Crosswalk step",
+              "summary": "Include their feet and angle the crosswalk stripes.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Include the feet and the diagonal crossing stripes."
+                },
+                {
+                  "order": 2,
+                  "text": "Capture a natural stride while the pedestrian signal is green."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-campus-walk",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 3,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 3
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/urban-campus-walk/v1/preview.webp",
+          "thumbnailPath": "templates/urban-campus-walk/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-campus-walk/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.21,
+                "top": 0.405625,
+                "right": 0.511111,
+                "bottom": 0.90375
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "캠퍼스를 걷는 오후",
+              "summary": "왼쪽에 전신을 담고, 오른쪽 길을 남겨보세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 왼쪽 아래에 두고 건물과 산책길을 함께 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "시선을 옆으로 두고 카메라 쪽으로 천천히 걸어오세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Campus walk",
+              "summary": "Frame their full body left and leave the path open right.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject lower left with buildings and walkway visible."
+                },
+                {
+                  "order": 2,
+                  "text": "Walk toward the camera while glancing sideways."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-plaza-space",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 4,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/urban-plaza-space/v1/preview.webp",
+          "thumbnailPath": "templates/urban-plaza-space/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-plaza-space/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.163333,
+                "top": 0.578125,
+                "right": 0.363333,
+                "bottom": 0.9125
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "광장 속 작은 인물",
+              "summary": "건물과 하늘을 넓게 담고 인물을 왼쪽 아래에 두세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 왼쪽 아래에 작게 두고 건물과 하늘을 넓게 담으세요."
+                },
+                {
+                  "order": 2,
+                  "text": "몸과 시선을 여백이 있는 오른쪽으로 살짝 돌리세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Open plaza",
+              "summary": "Frame the buildings and sky wide, with them lower left.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Keep the subject small at lower left with architecture and sky."
+                },
+                {
+                  "order": 2,
+                  "text": "Turn slightly toward the open space on the right."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-railing-profile",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 5,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 8,
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/urban-railing-profile/v1/preview.webp",
+          "thumbnailPath": "templates/urban-railing-profile/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-railing-profile/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.404444,
+                "top": 0.2625,
+                "right": 0.976667,
+                "bottom": 0.97
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "도시 난간에 기대어",
+              "summary": "인물은 오른쪽에, 난간은 왼쪽 아래에서 시작하게 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 오른쪽에 두고 난간이 왼쪽 아래에서 이어지게 맞추세요."
+                },
+                {
+                  "order": 2,
+                  "text": "팔을 난간에 편하게 올리고 거리 쪽을 바라보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Street railing",
+              "summary": "Frame them right, with the railing entering from lower left.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject right with the railing leading from lower left."
+                },
+                {
+                  "order": 2,
+                  "text": "Rest the forearms comfortably and look along the street."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shoreline-candid-step",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 4,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 1
+        }
+      ],
+      "versions": [
+        {
+          "version": 8,
+          "previewPath": "templates/shoreline-candid-step/v1/preview.webp",
+          "thumbnailPath": "templates/shoreline-candid-step/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/shoreline-candid-step/v8/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.122222,
+                "top": 0.26375,
+                "right": 0.618889,
+                "bottom": 0.86625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "파도 옆을 걷는 순간",
+              "summary": "걷는 발끝과 밀려오는 파도를 함께 담으세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "발끝까지 들어오도록 인물과 거리를 맞추세요."
+                },
+                {
+                  "order": 2,
+                  "text": "한 걸음 내딛는 순간 연속 촬영해 보세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A step beside the waves",
+              "summary": "Include their walking feet and the incoming waves.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Step back until the whole body and feet fit."
+                },
+                {
+                  "order": 2,
+                  "text": "Capture a few frames during a natural step."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "currentVersion": 8
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "catalogVersion": "avatar-guide-55-2026-11-27-v9",
+  "scenes": [
+    {
+      "key": "waterfront",
+      "active": true,
+      "thumbnailPath": "templates/shoreline-sunset-walk/v1/thumbnail.webp",
+      "sortOrder": 1,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "바다 · 물가"
+        },
+        "en-US": {
+          "displayName": "Waterfront"
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "shoreline-sunset-walk",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 1,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 1
+        }
+      ],
+      "versions": [
+        {
+          "version": 9,
+          "previewPath": "templates/shoreline-sunset-walk/v1/preview.webp",
+          "thumbnailPath": "templates/shoreline-sunset-walk/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/shoreline-sunset-walk/v9/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 900,
+              "referenceHeight": 1600,
+              "targetSubjectBox": {
+                "left": 0.594444,
+                "top": 0.455,
+                "right": 0.786667,
+                "bottom": 0.738125
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-11-27T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "노을 따라 걷는 뒷모습",
+              "summary": "걷는 인물 옆으로 물가와 노을을 넓게 남기세요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "인물을 화면 오른쪽 아래에 두세요."
+                },
+                {
+                  "order": 2,
+                  "text": "수평선을 가이드 선에 맞추고 걷는 순간 촬영하세요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Walking into the sunset",
+              "summary": "Leave room for the shore and sunset beside them.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place the subject in the lower right."
+                },
+                {
+                  "order": 2,
+                  "text": "Align the horizon and capture a natural walking moment."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "currentVersion": 9
+    }
+  ]
+}
