@@ -221,6 +221,9 @@ for catalog in waterfront cafe green-space urban-street expansion places-expansi
   docker compose exec -T api npm run catalog:import -- "catalog/${catalog}-v1.json"
 done
 docker compose exec -T api npm run catalog:import -- catalog/guides-v2.json
+docker compose exec -T api npm run catalog:import -- catalog/guides-v3.json
+docker compose exec -T api npm run catalog:import -- catalog/portrait-v4.json
+docker compose exec -T api npm run catalog:import -- catalog/thin-guides-v5.json
 ```
 
 **Android 빌드**
