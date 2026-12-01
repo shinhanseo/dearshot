@@ -58,6 +58,14 @@ const places365SceneMapping: Record<string, string[]> = {
   office_building: ["urban-street"],
 };
 
+const MIN_PLACE_CONFIDENCE = 0.4;
+const MIN_PLACE_MARGIN = 0.15;
+
+type CatalogCandidate = Pick<
+  RecommendationCandidate,
+  "templateId" | "templateVersion" | "peopleCount" | "aspectRatios" | "sceneKeys"
+>;
+
 export type CandidateQuery = {
   locale: string;
   imageWidth: number;
@@ -97,15 +105,8 @@ export class SceneTemplateCandidateService {
       .orderBy(asc(templates.sortOrder), asc(templateScenes.sortOrder), asc(templates.id))
       .limit(500);
 
-    const grouped = new Map<string, {
-      templateId: string;
-      templateVersion: number;
-      peopleCount: number;
-      aspectRatios: string[];
-      sceneKeys: string[];
-      order: number;
-    }>();
-    rows.forEach((row, index) => {
+    const grouped = new Map<string, CatalogCandidate>();
+    rows.forEach((row) => {
       const existing = grouped.get(row.templateId);
       if (existing) {
         existing.sceneKeys.push(row.sceneKey);
@@ -116,24 +117,11 @@ export class SceneTemplateCandidateService {
           peopleCount: row.peopleCount,
           aspectRatios: row.aspectRatios,
           sceneKeys: [row.sceneKey],
-          order: index,
         });
       }
     });
 
-    const mappedScenes = mapPlaces365Scenes(query.deviceAnalysis);
-    const detectedPeople = query.deviceAnalysis?.objectDetector?.objects
-      .filter((object) => object.label.trim().toLowerCase() === "person").length ?? 0;
-    const aspectRatio = nearestAspectRatio(query.imageWidth, query.imageHeight);
-    const ranked = [...grouped.values()].map((candidate) => ({
-      candidate,
-      score:
-        (candidate.sceneKeys.some((key) => mappedScenes.has(key)) ? 100 : 0) +
-        (detectedPeople > 0 && candidate.peopleCount === detectedPeople ? 20 : 0) +
-        (candidate.aspectRatios.includes(aspectRatio) ? 10 : 0),
-    })).sort((left, right) => right.score - left.score || left.candidate.order - right.candidate.order);
-
-    const selected = ranked.slice(0, this.maximumCandidates).map(({ candidate }) => candidate);
+    const selected = selectSceneCandidates([...grouped.values()], query, this.maximumCandidates);
     if (selected.length === 0) return [];
     const ids = selected.map((candidate) => candidate.templateId);
     const localizations = await this.database
@@ -164,13 +152,66 @@ export class SceneTemplateCandidateService {
   }
 }
 
-export function mapPlaces365Scenes(deviceAnalysis: DeviceAnalysisSnapshot | null): Set<string> {
-  const mapped = new Set<string>();
-  for (const candidate of deviceAnalysis?.sceneClassifier?.candidates ?? []) {
-    const normalized = candidate.label.trim().toLowerCase().replaceAll("/", "_").replaceAll(" ", "_");
-    for (const sceneKey of places365SceneMapping[normalized] ?? []) mapped.add(sceneKey);
+export function selectSceneCandidates(
+  candidates: CatalogCandidate[],
+  query: CandidateQuery,
+  maximumCandidates: number,
+): CatalogCandidate[] {
+  const sceneScores = new Map<string, number>();
+  const labelScores = new Map<string, number>();
+  for (const { label, confidence } of query.deviceAnalysis?.sceneClassifier?.candidates ?? []) {
+    const normalized = label.trim().toLowerCase().replaceAll("/", "_").replaceAll(" ", "_");
+    labelScores.set(normalized, Math.max(labelScores.get(normalized) ?? 0, confidence));
   }
-  return mapped;
+
+  let strongestUnmapped = 0;
+  for (const [label, confidence] of labelScores) {
+    const sceneKeys = Object.hasOwn(places365SceneMapping, label) ? places365SceneMapping[label] : undefined;
+    if (!sceneKeys) {
+      strongestUnmapped = Math.max(strongestUnmapped, confidence);
+      continue;
+    }
+    for (const sceneKey of sceneKeys) {
+      sceneScores.set(sceneKey, Math.min(1, (sceneScores.get(sceneKey) ?? 0) + confidence));
+    }
+  }
+
+  const [bestScene, runnerUp] = [...sceneScores.entries()].sort((a, b) => b[1] - a[1]);
+  const confidentScene = bestScene &&
+    bestScene[1] >= MIN_PLACE_CONFIDENCE &&
+    bestScene[1] - Math.max(runnerUp?.[1] ?? 0, strongestUnmapped) >= MIN_PLACE_MARGIN &&
+    candidates.some((candidate) => candidate.sceneKeys.includes(bestScene[0]))
+    ? bestScene[0]
+    : undefined;
+
+  const detectedPeople = query.deviceAnalysis?.objectDetector?.objects
+    .filter((object) => object.label.trim().toLowerCase() === "person").length ?? 0;
+  const aspectRatio = nearestAspectRatio(query.imageWidth, query.imageHeight);
+  const ranked = candidates.map((candidate) => ({
+    candidate,
+    score: Math.max(0, ...candidate.sceneKeys.map((key) =>
+      key === confidentScene ? 100 : 40 * (sceneScores.get(key) ?? 0),
+    )) +
+      (detectedPeople > 0 && candidate.peopleCount === detectedPeople ? 20 : 0) +
+      (candidate.aspectRatios.includes(aspectRatio) ? 10 : 0),
+  })).sort((left, right) => right.score - left.score).map(({ candidate }) => candidate);
+
+  if (confidentScene) return ranked.slice(0, maximumCandidates);
+
+  // Cover distinct places before spending more of the budget on any one place.
+  const coveredScenes = new Set<string>();
+  const selected: CatalogCandidate[] = [];
+  const remaining: CatalogCandidate[] = [];
+  for (const candidate of ranked) {
+    if (selected.length === maximumCandidates) break;
+    if (candidate.sceneKeys.some((key) => !coveredScenes.has(key))) {
+      selected.push(candidate);
+      for (const key of candidate.sceneKeys) coveredScenes.add(key);
+    } else {
+      remaining.push(candidate);
+    }
+  }
+  return [...selected, ...remaining.slice(0, maximumCandidates - selected.length)];
 }
 
 function nearestAspectRatio(width: number, height: number): "4:3" | "9:16" | "1:1" {
