@@ -1,17 +1,20 @@
 package com.hanseo.dearshot.ui.camera.component
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,7 +28,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
@@ -33,24 +35,19 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.hanseo.dearshot.R
 import com.hanseo.dearshot.ui.theme.DearShotTheme
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.shrinkHorizontally
 
 @Composable
 fun CameraTopBar(
@@ -68,8 +65,8 @@ fun CameraTopBar(
     onNextRecommendation: () -> Unit = {},
     thumbnailUrl: String? = null,
     onExampleClick: () -> Unit = {},
-    showThumbnail: Boolean = true,
     showThumbnailImage: Boolean = true,
+    makeRoomForThumbnail: Boolean = true,
     onThumbnailCenterChanged: ((Offset) -> Unit)? = null,
 ) {
     val showNavigation = recommendationCount > 1
@@ -203,83 +200,72 @@ fun CameraTopBar(
                     )
                 }
 
-                if (onThumbnailCenterChanged != null) {
-                    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    val halfButtonWidth = with(LocalDensity.current) { 24.dp.toPx() }
-                    // Measure the final slot center even while the slot is closed.
-                    Spacer(
-                        Modifier.width(0.dp).height(48.dp)
-                            .onGloballyPositioned { coordinates ->
-                                onThumbnailCenterChanged(
+                if (!showNavigation && isSwitching) {
+                    Spacer(Modifier.size(48.dp))
+                }
+
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    val hasThumbnail = !thumbnailUrl.isNullOrBlank()
+                    val titleOffset by animateDpAsState(
+                        targetValue = if (hasThumbnail && !makeRoomForThumbnail) (-24).dp else 0.dp,
+                        animationSpec = if (makeRoomForThumbnail) {
+                            tween(CAMERA_EXAMPLE_DOCK_DURATION_MS, easing = FastOutSlowInEasing)
+                        } else {
+                            snap()
+                        },
+                        label = "compositionTitleOffset",
+                    )
+                    if (hasThumbnail) {
+                        Box(
+                            modifier = Modifier.size(48.dp).onGloballyPositioned { coordinates ->
+                                onThumbnailCenterChanged?.invoke(
                                     coordinates.localToRoot(
-                                        Offset(
-                                            x = if (isRtl) -halfButtonWidth else halfButtonWidth,
-                                            y = coordinates.size.height / 2f,
-                                        ),
+                                        Offset(coordinates.size.width / 2f, coordinates.size.height / 2f),
                                     ),
                                 )
                             },
-                    )
-                }
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (showThumbnailImage) {
+                                IconButton(onClick = onExampleClick, enabled = !isSwitching) {
+                                    AsyncImage(
+                                        model = thumbnailUrl,
+                                        contentDescription = stringResource(R.string.camera_open_template_example),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(6.dp)),
+                                    )
+                                }
+                            }
+                        }
+                    }
 
-                AnimatedVisibility(
-                    visible = showThumbnail && !thumbnailUrl.isNullOrBlank(),
-                    enter = expandHorizontally(
-                        expandFrom = Alignment.Start,
-                        animationSpec = tween(
-                            durationMillis = CAMERA_EXAMPLE_DOCK_DURATION_MS,
-                            easing = FastOutSlowInEasing,
-                        ),
-                    ),
-                    exit = shrinkHorizontally(
-                        shrinkTowards = Alignment.Start,
-                        animationSpec = tween(durationMillis = 180),
-                    ),
-                ) {
-                    IconButton(
-                        onClick = onExampleClick,
-                        enabled = showThumbnail && showThumbnailImage && !isSwitching,
-                        modifier = Modifier.size(48.dp),
+                    Box(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .offset { IntOffset(titleOffset.roundToPx(), 0) }
+                            .heightIn(min = 48.dp)
+                            .clickable(
+                                enabled = !isSwitching,
+                                role = Role.Button,
+                                onClickLabel = stringResource(R.string.camera_open_composition_picker),
+                                onClick = onCompositionClick,
+                            )
+                            .padding(horizontal = 4.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        AsyncImage(
-                            model = thumbnailUrl,
-                            contentDescription = if (showThumbnailImage) {
-                                stringResource(R.string.camera_open_template_example)
-                            } else {
-                                null
-                            },
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .alpha(if (showThumbnailImage) 1f else 0f)
-                                .clip(RoundedCornerShape(6.dp)),
+                        Text(
+                            text = templateName ?: stringResource(R.string.camera_choose_composition),
+                            style = MaterialTheme.typography.titleSmall,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
-                }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .clickable(
-                            enabled = !isSwitching,
-                            role = Role.Button,
-                            onClickLabel = stringResource(
-                                R.string.camera_open_composition_picker,
-                            ),
-                            onClick = onCompositionClick,
-                        )
-                        .padding(horizontal = 4.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = templateName
-                            ?: stringResource(R.string.camera_choose_composition),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
 
                 if (showNavigation) {
@@ -290,10 +276,12 @@ fun CameraTopBar(
                         showProgress = isSwitching,
                     )
                 } else if (isSwitching) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(14.dp),
-                        strokeWidth = 2.dp,
-                    )
+                    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(14.dp),
+                            strokeWidth = 2.dp,
+                        )
+                    }
                 }
             }
 

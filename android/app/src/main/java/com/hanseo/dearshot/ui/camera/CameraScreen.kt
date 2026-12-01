@@ -335,6 +335,7 @@ fun CameraScreen(
     }
 
     var presentedAnalysisId by rememberSaveable { mutableStateOf<String?>(null) }
+    var presentedManualVersion by rememberSaveable { mutableStateOf(0L) }
     var thumbnailCenter by remember { mutableStateOf<Offset?>(null) }
     var screenOrigin by remember { mutableStateOf<Offset?>(null) }
     val introRecommendation = activeRecommendation?.takeIf {
@@ -342,11 +343,19 @@ fun CameraScreen(
             it.selectedIndex == 0 && !it.isSwitching &&
             it.response.analysisId != presentedAnalysisId
     }
-    val introTemplate = introRecommendation?.template?.takeIf {
+    val manualIntroVersion = manualTemplateState.applicationVersion.takeIf {
+        it > 0 && it != presentedManualVersion && permissionState.isGranted && !isScanning
+    }
+    val manualIntroTemplate = manualTemplateState.template?.takeIf { manualIntroVersion != null }
+    val introTemplate = (manualIntroTemplate ?: introRecommendation?.template)?.takeIf {
         it.previewUrl.isNotBlank() && it.thumbnailUrl.isNotBlank()
     }
     val introAnalysisId = introRecommendation?.response?.analysisId
-    var isDockingExample by remember(introAnalysisId) { mutableStateOf(false) }
+    var isDockingExample by remember(introAnalysisId, manualIntroVersion) { mutableStateOf(false) }
+
+    LaunchedEffect(manualTemplateState.applicationVersion) {
+        if (manualTemplateState.applicationVersion == 0L) presentedManualVersion = 0L
+    }
 
     val canEditGuide = permissionState.isGranted && cameraState.canCapture &&
         !isScanning && introTemplate == null && recommendedTemplate?.guide?.isSupportedOverlay == true
@@ -380,8 +389,8 @@ fun CameraScreen(
                     ?.takeUnless { isScanning },
                 thumbnailUrl = recommendedTemplate?.thumbnailUrl
                     ?.takeUnless { isScanning },
-                showThumbnail = introTemplate == null || isDockingExample,
                 showThumbnailImage = introTemplate == null,
+                makeRoomForThumbnail = introTemplate == null || isDockingExample,
                 onThumbnailCenterChanged = { thumbnailCenter = it },
                 onExampleClick = { showCurrentTemplateExample = true },
                 flashEnabled = cameraState.flashEnabled,
@@ -599,15 +608,18 @@ fun CameraScreen(
             )
         }
 
-        if (introTemplate != null && introAnalysisId != null) {
+        if (introTemplate != null) {
             val center = thumbnailCenter
             val origin = screenOrigin
-            key(introAnalysisId, introTemplate.id, introTemplate.version) {
+            key(introAnalysisId, manualIntroVersion, introTemplate.id, introTemplate.version) {
                 CameraExampleIntro(
                     previewUrl = introTemplate.previewUrl,
                     destination = if (center != null && origin != null) center - origin else null,
                     onDockingStarted = { isDockingExample = true },
-                    onFinished = { presentedAnalysisId = introAnalysisId },
+                    onFinished = {
+                        if (manualIntroVersion != null) presentedManualVersion = manualIntroVersion
+                        else presentedAnalysisId = introAnalysisId
+                    },
                 )
             }
         }
