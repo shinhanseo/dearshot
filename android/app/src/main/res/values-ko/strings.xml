@@ -178,6 +178,12 @@
     <string name="mypage_capture_settings">촬영 설정</string>
     <string name="mypage_ai_analysis">AI 분석</string>
     <string name="mypage_account">계정</string>
+    <string name="mypage_service_information">서비스 정보</string>
+    <string name="mypage_user_guide">앱 사용 설명서</string>
+    <string name="mypage_user_guide_open_failed">앱 사용 설명서를 열지 못했어요.</string>
+    <string name="mypage_privacy_policy">개인정보처리방침</string>
+    <string name="mypage_privacy_policy_url">https://quiet-lifter-473.notion.site/Dearshot-42912450961b8080b60ae38e8a2c82a8</string>
+    <string name="mypage_privacy_policy_open_failed">개인정보처리방침을 열지 못했어요.</string>
     <string name="mypage_logout">로그아웃</string>
     <string name="mypage_logout_title">로그아웃할까요?</string>
     <string name="mypage_logout_description">이 기기에서 로그인 화면으로 돌아가요. 언제든 다시 로그인할 수 있어요.</string>

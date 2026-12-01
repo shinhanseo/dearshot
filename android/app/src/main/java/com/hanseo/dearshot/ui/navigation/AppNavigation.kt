@@ -1,7 +1,9 @@
 package com.hanseo.dearshot.ui.navigation
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -75,6 +78,16 @@ private data object TemplatesRoute : NavKey
 private data class LoginRoute(
     val provider: SocialLoginProvider,
 ) : NavKey
+
+private const val USER_GUIDE_URL = "https://shinhanseo.github.io/dearshot/"
+
+private fun Context.openWebPage(uri: Uri, @StringRes errorMessage: Int) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, uri))
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
+    }
+}
 
 @Composable
 fun AppNavigation(
@@ -171,6 +184,8 @@ fun AppNavigation(
                 val preference by viewModel.aiAnalysisPreference.collectAsStateWithLifecycle()
                 val saveState by viewModel.saveState.collectAsStateWithLifecycle()
                 val accountActionState by viewModel.accountActionState.collectAsStateWithLifecycle()
+                val privacyPolicyUrl = stringResource(R.string.mypage_privacy_policy_url)
+                val guideLanguage = if (configuration.locales[0].language == "ko") "ko" else "en"
 
                 LaunchedEffect(accountActionState) {
                     val finished = accountActionState as? MyPageAccountActionState.Finished
@@ -200,6 +215,18 @@ fun AppNavigation(
                         if (backStack.lastOrNull() == MyPageRoute) {
                             backStack.add(LoginRoute(provider = loginProvider))
                         }
+                    },
+                    onOpenUserGuide = {
+                        val guideUri = USER_GUIDE_URL.toUri().buildUpon()
+                            .appendQueryParameter("lang", guideLanguage)
+                            .build()
+                        context.openWebPage(guideUri, R.string.mypage_user_guide_open_failed)
+                    },
+                    onOpenPrivacyPolicy = {
+                        context.openWebPage(
+                            privacyPolicyUrl.toUri(),
+                            R.string.mypage_privacy_policy_open_failed,
+                        )
                     },
                     onBack = {
                         if (backStack.lastOrNull() == MyPageRoute) {

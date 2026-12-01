@@ -60,6 +60,8 @@ fun MyPageScreen(
     onAiAnalysisChange: (Boolean) -> Unit,
     onOpenPhotos: () -> Unit,
     onOpenLogin: () -> Unit,
+    onOpenUserGuide: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     onAccountAction: (MyPageAccountAction) -> Unit,
     onDismissAccountActionError: () -> Unit,
     onBack: () -> Unit,
@@ -227,6 +229,31 @@ fun MyPageScreen(
                         }
                     }
                 }
+                MyPageSection(title = stringResource(R.string.mypage_service_information)) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = cardColor,
+                        shape = cardShape,
+                        border = cardBorder,
+                    ) {
+                        Column {
+                            MyPageExternalLinkRow(
+                                title = stringResource(R.string.mypage_user_guide),
+                                icon = R.drawable.ic_mypage_guide,
+                                onClick = onOpenUserGuide,
+                            )
+                            HorizontalDivider(
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                                color = colors.surfaceVariant,
+                            )
+                            MyPageExternalLinkRow(
+                                title = stringResource(R.string.mypage_privacy_policy),
+                                icon = R.drawable.ic_mypage_privacy,
+                                onClick = onOpenPrivacyPolicy,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -254,6 +281,31 @@ fun MyPageScreen(
                 }
             },
         )
+    }
+}
+
+@Composable
+private fun MyPageExternalLinkRow(title: String, icon: Int, onClick: () -> Unit) {
+    Surface(onClick = onClick, color = Color.Transparent) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MyPageIconBadge(icon)
+            Text(
+                text = title,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Icon(
+                painter = painterResource(R.drawable.ic_open_external),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

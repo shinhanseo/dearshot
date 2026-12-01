@@ -178,6 +178,12 @@
     <string name="mypage_capture_settings">Camera settings</string>
     <string name="mypage_ai_analysis">AI analysis</string>
     <string name="mypage_account">Account</string>
+    <string name="mypage_service_information">About DearShot</string>
+    <string name="mypage_user_guide">User guide</string>
+    <string name="mypage_user_guide_open_failed">Could not open the user guide.</string>
+    <string name="mypage_privacy_policy">Privacy policy</string>
+    <string name="mypage_privacy_policy_url">https://quiet-lifter-473.notion.site/42912450961b80f1be02d8796fa47a74</string>
+    <string name="mypage_privacy_policy_open_failed">Could not open the privacy policy.</string>
     <string name="mypage_logout">Sign out</string>
     <string name="mypage_logout_title">Sign out of DearShot?</string>
     <string name="mypage_logout_description">You’ll return to the sign-in screen on this device. You can sign in again any time.</string>
