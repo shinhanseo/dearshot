@@ -172,4 +172,13 @@
     <string name="mypage_session_photos">Photos from this session</string>
     <string name="mypage_capture_settings">Camera settings</string>
     <string name="mypage_ai_analysis">AI analysis</string>
+    <string name="mypage_account">Account</string>
+    <string name="mypage_logout">Sign out</string>
+    <string name="mypage_logout_description">Sign out of DearShot on this device?</string>
+    <string name="mypage_delete_account">Delete account</string>
+    <string name="mypage_delete_account_description">Your DearShot account and its server data will be permanently deleted. Photos saved on your device will remain.</string>
+    <string name="mypage_account_action_cancel">Cancel</string>
+    <string name="mypage_account_action_running">Processing…</string>
+    <string name="mypage_account_action_failed">Could not confirm the request. Please try again.</string>
+    <string name="mypage_delete_account_requested">Account deletion requested.</string>
 </resources>

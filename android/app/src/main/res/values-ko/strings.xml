@@ -172,4 +172,13 @@
     <string name="mypage_session_photos">이번 촬영 사진</string>
     <string name="mypage_capture_settings">촬영 설정</string>
     <string name="mypage_ai_analysis">AI 분석</string>
+    <string name="mypage_account">계정</string>
+    <string name="mypage_logout">로그아웃</string>
+    <string name="mypage_logout_description">이 기기에서 DearShot 계정을 로그아웃할까요?</string>
+    <string name="mypage_delete_account">회원 탈퇴</string>
+    <string name="mypage_delete_account_description">DearShot 계정과 서버에 저장된 계정 데이터가 삭제되며 되돌릴 수 없어요. 기기에 저장된 사진은 그대로 남아요.</string>
+    <string name="mypage_account_action_cancel">취소</string>
+    <string name="mypage_account_action_running">처리 중…</string>
+    <string name="mypage_account_action_failed">요청 처리 여부를 확인하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="mypage_delete_account_requested">회원 탈퇴 요청을 접수했어요.</string>
 </resources>

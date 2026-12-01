@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.hanseo.dearshot.data.device.auth.GoogleLoginClient
@@ -45,6 +46,8 @@ import androidx.activity.compose.LocalActivity
 import com.hanseo.dearshot.data.device.auth.KakaoLoginClient
 import com.hanseo.dearshot.ui.camera.CameraScreen
 import com.hanseo.dearshot.ui.mypage.MyPageScreen
+import com.hanseo.dearshot.ui.mypage.MyPageAccountAction
+import com.hanseo.dearshot.ui.mypage.MyPageAccountActionState
 import com.hanseo.dearshot.ui.mypage.MyPageViewModel
 import com.hanseo.dearshot.data.local.photo.CapturedPhoto
 import com.hanseo.dearshot.ui.photos.PhotoListScreen
@@ -167,12 +170,27 @@ fun AppNavigation(
                 val account by viewModel.account.collectAsStateWithLifecycle()
                 val preference by viewModel.aiAnalysisPreference.collectAsStateWithLifecycle()
                 val saveState by viewModel.saveState.collectAsStateWithLifecycle()
+                val accountActionState by viewModel.accountActionState.collectAsStateWithLifecycle()
+
+                LaunchedEffect(accountActionState) {
+                    val finished = accountActionState as? MyPageAccountActionState.Finished
+                        ?: return@LaunchedEffect
+                    if (backStack.lastOrNull() != MyPageRoute) return@LaunchedEffect
+                    if (finished.action == MyPageAccountAction.Delete) {
+                        Toast.makeText(context, R.string.mypage_delete_account_requested, Toast.LENGTH_LONG).show()
+                    }
+                    backStack.clear()
+                    backStack.add(LoginRoute(provider = loginProvider))
+                }
 
                 MyPageScreen(
                     account = account,
                     aiAnalysisPreference = preference,
                     saveState = saveState,
+                    accountActionState = accountActionState,
                     onAiAnalysisChange = viewModel::setAiAnalysisEnabled,
+                    onAccountAction = viewModel::runAccountAction,
+                    onDismissAccountActionError = viewModel::dismissAccountActionError,
                     onOpenPhotos = {
                         if (backStack.lastOrNull() == MyPageRoute) {
                             backStack.add(PhotoListRoute)

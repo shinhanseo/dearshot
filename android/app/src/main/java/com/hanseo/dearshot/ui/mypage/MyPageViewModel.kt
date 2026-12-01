@@ -10,6 +10,7 @@ import com.hanseo.dearshot.data.remote.ApiFailure
 import com.hanseo.dearshot.data.remote.ApiResult
 import com.hanseo.dearshot.data.remote.apiCall
 import com.hanseo.dearshot.data.remote.auth.SessionApi
+import com.hanseo.dearshot.data.repository.SessionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
 import javax.inject.Inject
@@ -24,9 +25,19 @@ enum class MyPageAccount { Unknown, Guest, Member }
 
 enum class MyPageSaveState { Idle, Saving, Failed, DisableFailed }
 
+enum class MyPageAccountAction { Logout, Delete }
+
+sealed interface MyPageAccountActionState {
+    data object Idle : MyPageAccountActionState
+    data object Running : MyPageAccountActionState
+    data object Failed : MyPageAccountActionState
+    data class Finished(val action: MyPageAccountAction) : MyPageAccountActionState
+}
+
 @HiltViewModel
 class MyPageViewModel @Inject constructor(
     private val preferencesStore: AiAnalysisPreferencesStore,
+    private val sessionRepository: SessionRepository,
     tokenStore: TokenStore,
     sessionApi: SessionApi,
 ) : ViewModel() {
@@ -41,6 +52,10 @@ class MyPageViewModel @Inject constructor(
 
     private val _saveState = MutableStateFlow(MyPageSaveState.Idle)
     val saveState = _saveState.asStateFlow()
+
+    private val _accountActionState =
+        MutableStateFlow<MyPageAccountActionState>(MyPageAccountActionState.Idle)
+    val accountActionState = _accountActionState.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -66,6 +81,34 @@ class MyPageViewModel @Inject constructor(
                     }
                 }
             }
+        }
+    }
+
+    @MainThread
+    fun runAccountAction(action: MyPageAccountAction) {
+        if (_account.value != MyPageAccount.Member ||
+            _saveState.value == MyPageSaveState.Saving ||
+            _accountActionState.value == MyPageAccountActionState.Running ||
+            _accountActionState.value is MyPageAccountActionState.Finished
+        ) return
+
+        _accountActionState.value = MyPageAccountActionState.Running
+        viewModelScope.launch {
+            val result = when (action) {
+                MyPageAccountAction.Logout -> sessionRepository.logout()
+                MyPageAccountAction.Delete -> sessionRepository.requestAccountDeletion()
+            }
+            _accountActionState.value = when (result) {
+                is ApiResult.Success -> MyPageAccountActionState.Finished(action)
+                is ApiResult.Failure -> MyPageAccountActionState.Failed
+            }
+        }
+    }
+
+    @MainThread
+    fun dismissAccountActionError() {
+        if (_accountActionState.value == MyPageAccountActionState.Failed) {
+            _accountActionState.value = MyPageAccountActionState.Idle
         }
     }
 

@@ -1,5 +1,6 @@
 package com.hanseo.dearshot.ui.mypage
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,16 +57,22 @@ fun MyPageScreen(
     account: MyPageAccount,
     aiAnalysisPreference: AiAnalysisPreference?,
     saveState: MyPageSaveState,
+    accountActionState: MyPageAccountActionState,
     onAiAnalysisChange: (Boolean) -> Unit,
     onOpenPhotos: () -> Unit,
     onOpenLogin: () -> Unit,
+    onAccountAction: (MyPageAccountAction) -> Unit,
+    onDismissAccountActionError: () -> Unit,
     onBack: () -> Unit,
 ) {
     var showConsent by rememberSaveable { mutableStateOf(false) }
+    var accountAction by rememberSaveable { mutableStateOf<MyPageAccountAction?>(null) }
     LaunchedEffect(aiAnalysisPreference) {
         if (aiAnalysisPreference == AiAnalysisPreference.Enabled) showConsent = false
     }
     val isSaving = saveState == MyPageSaveState.Saving
+    val accountActionRunning = accountActionState == MyPageAccountActionState.Running
+    BackHandler(enabled = accountActionRunning) {}
     val aiAnalysisLabel = stringResource(R.string.mypage_ai_analysis)
     val colors = MaterialTheme.colorScheme
     val cardColor = lerp(colors.surface, Color.White, 0.48f)
@@ -190,6 +199,35 @@ fun MyPageScreen(
                         }
                     }
                 }
+
+                if (account == MyPageAccount.Member) {
+                    MyPageSection(title = stringResource(R.string.mypage_account)) {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            color = cardColor,
+                            shape = cardShape,
+                            border = cardBorder,
+                        ) {
+                            Column {
+                                MyPageAccountRow(
+                                    title = stringResource(R.string.mypage_logout),
+                                    enabled = !isSaving && !accountActionRunning,
+                                    onClick = { accountAction = MyPageAccountAction.Logout },
+                                )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    color = colors.surfaceVariant,
+                                )
+                                MyPageAccountRow(
+                                    title = stringResource(R.string.mypage_delete_account),
+                                    enabled = !isSaving && !accountActionRunning,
+                                    destructive = true,
+                                    onClick = { accountAction = MyPageAccountAction.Delete },
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -203,6 +241,72 @@ fun MyPageScreen(
                 onAiAnalysisChange(enabled)
             },
         )
+    }
+
+    accountAction?.let { action ->
+        val deleting = action == MyPageAccountAction.Delete
+        val dismiss = {
+            onDismissAccountActionError()
+            accountAction = null
+        }
+        AlertDialog(
+            onDismissRequest = { if (!accountActionRunning) dismiss() },
+            title = {
+                Text(stringResource(if (deleting) R.string.mypage_delete_account else R.string.mypage_logout))
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(if (deleting) R.string.mypage_delete_account_description else R.string.mypage_logout_description))
+                    if (accountActionState == MyPageAccountActionState.Failed) {
+                        Text(stringResource(R.string.mypage_account_action_failed), color = colors.error)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = !accountActionRunning, onClick = { onAccountAction(action) }) {
+                    val label = when {
+                        accountActionRunning -> R.string.mypage_account_action_running
+                        deleting -> R.string.mypage_delete_account
+                        else -> R.string.mypage_logout
+                    }
+                    Text(stringResource(label), color = if (deleting && !accountActionRunning) colors.error else Color.Unspecified)
+                }
+            },
+            dismissButton = {
+                TextButton(enabled = !accountActionRunning, onClick = dismiss) {
+                    Text(stringResource(R.string.mypage_account_action_cancel))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun MyPageAccountRow(
+    title: String,
+    enabled: Boolean,
+    destructive: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Surface(onClick = onClick, enabled = enabled, color = Color.Transparent) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val colors = MaterialTheme.colorScheme
+            Text(
+                title,
+                modifier = Modifier.weight(1f),
+                color = if (destructive) colors.error else colors.onSurface,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Icon(
+                painterResource(R.drawable.ic_camera_expand_more),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp).rotate(-90f),
+                tint = colors.onSurfaceVariant,
+            )
+        }
     }
 }
 
