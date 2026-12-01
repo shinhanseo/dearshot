@@ -1,0 +1,33 @@
+name: Deploy user guide
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/user-guide/**
+      - .github/workflows/user-guide.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: user-guide-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/user-guide
+      - uses: actions/deploy-pages@v4
+        id: deployment

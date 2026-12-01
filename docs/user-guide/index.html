@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DearShot 사용 가이드. 구도 추천, 촬영 가이드, 첫 컷 피드백, 갤러리 저장 방법을 알아보세요.">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>DearShot 사용 가이드</title>
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="content.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main"></a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#" class="brand" aria-label="DearShot"><span class="brand-mark" aria-hidden="true"></span> DearShot</a>
+      <span class="header-label" id="header-label"></span>
+      <div class="language" role="group" aria-label="언어 / Language">
+        <button type="button" data-lang="ko" lang="ko">한국어</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title"></h1>
+          <p id="hero-intro"></p>
+          <div class="hero-actions">
+            <a class="primary" id="start-link" href="#start"></a>
+            <a class="secondary" id="browse-link" href="#feature-index"></a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img class="phone" id="hero-image" src="assets/camera.jpg" width="415" height="900" fetchpriority="high" alt="">
+        </div>
+      </section>
+
+      <nav class="quick-nav" aria-labelledby="quick-title">
+        <h2 id="quick-title"></h2>
+        <ul id="quick-list"></ul>
+      </nav>
+
+      <div class="guide-layout" id="feature-index">
+        <aside>
+          <nav class="contents" aria-labelledby="contents-title">
+            <h2 id="contents-title"></h2>
+            <ul id="contents-list"></ul>
+          </nav>
+        </aside>
+        <div id="chapters"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand">DearShot</span>
+      <a id="privacy-link"></a>
+    </div>
+  </footer>
+  <dialog id="image-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-toolbar">
+      <h2 id="viewer-title"></h2>
+      <form method="dialog"><button id="viewer-close"></button></form>
+    </div>
+    <div class="viewer-image" tabindex="0"><img id="viewer-preview" alt=""></div>
+  </dialog>
+  <noscript>설명서를 보려면 JavaScript를 켜주세요. Enable JavaScript to read the guide.</noscript>
+</body>
+</html>
