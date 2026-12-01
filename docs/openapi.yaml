@@ -88,7 +88,8 @@ paths:
     post:
       tags: [Auth]
       operationId: createGuestSession
-      summary: 게스트 토큰 발급
+      summary: 새 게스트 계정과 토큰 발급
+      description: 기존 게스트 세션은 저장된 토큰으로 복원하며 접근 토큰 만료 시 /auth/refresh로 갱신한다.
       requestBody:
         required: true
         content:

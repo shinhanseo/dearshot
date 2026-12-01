@@ -26,6 +26,7 @@ import {
   authIdentities,
   oauthNonceUses,
   refreshSessions,
+  userPreferences,
   users,
 } from "../../src/db/schema/identity.js";
 
@@ -114,21 +115,53 @@ describe("authentication database flows", { concurrency: 1 }, () => {
     await closeDatabaseConnection(connection.pool);
   });
 
-  it("reuses the guest principal for the same installation and stores only token hashes", async () => {
+  it("restores a pre-existing guest with its saved refresh token alongside a new guest", async () => {
     const installationId = randomUUID();
-    const first = await createGuest(installationId);
-    const second = await createGuest(installationId);
+    const existingUserId = randomUUID();
+    const existingFamilyId = randomUUID();
+    const savedRefreshToken = tokenService.createRefreshToken();
+    await connection.db.insert(users).values({ id: existingUserId, accountType: "GUEST" });
+    await connection.db.insert(userPreferences).values({ userId: existingUserId, locale: "en-US" });
+    await connection.db.insert(refreshSessions).values({
+      id: randomUUID(),
+      userId: existingUserId,
+      installationId,
+      tokenHash: savedRefreshToken.hash,
+      tokenFamilyId: existingFamilyId,
+      expiresAt: new Date(Date.now() + authConfig.refreshTokenTtlSeconds * 1_000),
+    });
 
-    assert.equal(second.principal.id, first.principal.id);
-    assert.notEqual(second.refreshToken, first.refreshToken);
+    const newGuest = await createGuest(installationId);
+    assert.notEqual(newGuest.principal.id, existingUserId);
 
-    const storedUsers = await connection.db.select().from(users);
+    const restored = await refreshToken(savedRefreshToken.plaintext);
+    assert.equal(restored.status, 200);
+    assert.notEqual(restored.body.refreshToken, savedRefreshToken.plaintext);
+    const restoredPrincipal = await tokenService.verifyAccessToken(restored.body.accessToken);
+    assert.equal(restoredPrincipal.sub, existingUserId);
+    assert.equal(restoredPrincipal.principalType, "GUEST");
+
+    const profile = await request(createTestApp())
+      .get("/api/v1/me")
+      .set("Authorization", `Bearer ${restored.body.accessToken}`);
+    assert.equal(profile.status, 403);
+    assert.equal(profile.body.code, "AUTH_REQUIRED");
+
+    const [preferences] = await connection.db
+      .select()
+      .from(userPreferences)
+      .where(eq(userPreferences.userId, existingUserId));
+    assert.equal(preferences.locale, "en-US");
+
     const storedSessions = await connection.db.select().from(refreshSessions);
-    assert.equal(storedUsers.length, 1);
-    assert.equal(storedSessions.length, 2);
-    assert.equal(storedSessions[0].tokenHash.length, 64);
-    assert.ok(storedSessions.every((session) => session.tokenHash !== first.refreshToken));
-    assert.ok(storedSessions.every((session) => session.tokenHash !== second.refreshToken));
+    assert.equal(storedSessions.length, 3);
+    const rotatedTokenHash = tokenService.hashRefreshToken(restored.body.refreshToken);
+    const newTokenHash = tokenService.hashRefreshToken(newGuest.refreshToken);
+    const restoredSession = storedSessions.find((session) => session.tokenHash === rotatedTokenHash);
+    const newSession = storedSessions.find((session) => session.tokenHash === newTokenHash);
+    assert.equal(restoredSession?.tokenFamilyId, existingFamilyId);
+    assert.ok(newSession);
+    assert.notEqual(newSession.tokenFamilyId, existingFamilyId);
   });
 
   it("returns guest limits from the configured usage policy", async () => {
@@ -140,7 +173,7 @@ describe("authentication database flows", { concurrency: 1 }, () => {
     });
   });
 
-  it("creates only one guest user for concurrent requests from the same installation", async () => {
+  it("creates independent guest sessions for concurrent sign-ups", async () => {
     const installationId = randomUUID();
     const responses = await Promise.all([
       createGuest(installationId),
@@ -148,9 +181,11 @@ describe("authentication database flows", { concurrency: 1 }, () => {
       createGuest(installationId),
     ]);
 
-    assert.equal(new Set(responses.map((response) => response.principal.id)).size, 1);
+    assert.equal(new Set(responses.map((response) => response.principal.id)).size, 3);
     const storedUsers = await connection.db.select().from(users);
-    assert.equal(storedUsers.length, 1);
+    assert.equal(storedUsers.length, 3);
+    const storedSessions = await connection.db.select().from(refreshSessions);
+    assert.ok(storedSessions.every((session) => session.revokedAt === null));
   });
 
   it("rotates refresh tokens and revokes the whole family when an old token is reused", async () => {

@@ -15,7 +15,7 @@
 | 구분 | 엔드포인트 | 상태 | 비고 |
 |---|---|---|---|
 | 현재 | `GET /health` | 구현됨 | 프로세스와 PostgreSQL readiness 확인 |
-| 현재 | `POST /auth/guest` | 구현됨 | 설치 UUID별 게스트 principal과 토큰 발급 |
+| 현재 | `POST /auth/guest` | 구현됨 | 새 게스트 계정과 토큰 발급 |
 | 현재 | `POST /auth/google` | 구현됨 | Google ID Token 검증, nonce 재사용 방지, 게스트 승격 |
 | 현재 | `POST /auth/kakao` | 구현됨 | Kakao Access Token·앱 ID 검증, 게스트 승격 |
 | 현재 | `POST /auth/refresh` | 구현됨 | Refresh Token 회전과 재사용 탐지 |
@@ -184,7 +184,7 @@
 
 `POST /auth/guest`
 
-로그인 전 분석 기능에 사용할 제한된 토큰을 발급한다. 앱 설치 ID는 Android Keystore에 보관한 임의 UUID이며 광고 ID나 하드웨어 ID를 사용하지 않는다.
+요청마다 새 게스트 계정과 토큰을 발급한다. 앱 설치 ID는 세션과 기기를 연결하는 임의 UUID다. 기존 게스트는 저장된 토큰으로 세션을 복원하고, 접근 토큰이 만료되면 `POST /auth/refresh`에 저장된 갱신 토큰을 보낸다. 유효한 토큰이 없으면 새 게스트로 시작한다.
 
 ```json
 {

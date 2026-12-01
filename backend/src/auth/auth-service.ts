@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, eq, gt, isNull } from "drizzle-orm";
 import type { AuthConfig } from "../config/environment.js";
 import type { Database } from "../db/client.js";
 import { authIdentities, refreshSessions, userPreferences, users } from "../db/schema/identity.js";
@@ -44,74 +44,31 @@ export class AuthService {
   async createGuest(input: GuestAuthInput) {
     const now = this.clock();
     const session = await this.db.transaction(async (transaction): Promise<SessionResult> => {
-      await transaction.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${input.installationId}, 0))`,
-      );
-
-      const [existing] = await transaction
-        .select({
-          sessionId: refreshSessions.id,
-          tokenFamilyId: refreshSessions.tokenFamilyId,
-          userId: users.id,
-          accountType: users.accountType,
-          role: users.role,
-        })
-        .from(refreshSessions)
-        .innerJoin(users, eq(users.id, refreshSessions.userId))
-        .where(
-          and(
-            eq(refreshSessions.installationId, input.installationId),
-            isNull(refreshSessions.revokedAt),
-            gt(refreshSessions.expiresAt, now),
-            eq(users.accountType, "GUEST"),
-            eq(users.status, "ACTIVE"),
-          ),
-        )
-        .orderBy(desc(refreshSessions.createdAt))
-        .limit(1)
-        .for("update");
-
-      const userId = existing?.userId ?? randomUUID();
+      const userId = randomUUID();
       const sessionId = randomUUID();
-      const tokenFamilyId = existing?.tokenFamilyId ?? randomUUID();
       const refreshToken = this.tokenService.createRefreshToken();
       const refreshTokenExpiresAt = new Date(
         now.getTime() + this.config.refreshTokenTtlSeconds * 1_000,
       );
 
-      if (!existing) {
-        await transaction.insert(users).values({ id: userId });
-        await transaction.insert(userPreferences).values({
-          userId,
-          locale: input.locale,
-        });
-      } else {
-        await transaction
-          .update(userPreferences)
-          .set({ locale: input.locale, updatedAt: now })
-          .where(eq(userPreferences.userId, userId));
-      }
-
+      await transaction.insert(users).values({ id: userId });
+      await transaction.insert(userPreferences).values({
+        userId,
+        locale: input.locale,
+      });
       await transaction.insert(refreshSessions).values({
         id: sessionId,
         userId,
         installationId: input.installationId,
         tokenHash: refreshToken.hash,
-        tokenFamilyId,
+        tokenFamilyId: randomUUID(),
         expiresAt: refreshTokenExpiresAt,
       });
 
-      if (existing) {
-        await transaction
-          .update(refreshSessions)
-          .set({ revokedAt: now, replacedById: sessionId, lastUsedAt: now })
-          .where(eq(refreshSessions.id, existing.sessionId));
-      }
-
       return {
         userId,
-        accountType: existing?.accountType ?? "GUEST",
-        role: existing?.role ?? "USER",
+        accountType: "GUEST",
+        role: "USER",
         sessionId,
         refreshToken: refreshToken.plaintext,
         refreshTokenExpiresAt,
