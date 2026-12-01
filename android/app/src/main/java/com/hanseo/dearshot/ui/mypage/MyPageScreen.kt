@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -244,37 +243,14 @@ fun MyPageScreen(
     }
 
     accountAction?.let { action ->
-        val deleting = action == MyPageAccountAction.Delete
-        val dismiss = {
-            onDismissAccountActionError()
-            accountAction = null
-        }
-        AlertDialog(
-            onDismissRequest = { if (!accountActionRunning) dismiss() },
-            title = {
-                Text(stringResource(if (deleting) R.string.mypage_delete_account else R.string.mypage_logout))
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(if (deleting) R.string.mypage_delete_account_description else R.string.mypage_logout_description))
-                    if (accountActionState == MyPageAccountActionState.Failed) {
-                        Text(stringResource(R.string.mypage_account_action_failed), color = colors.error)
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(enabled = !accountActionRunning, onClick = { onAccountAction(action) }) {
-                    val label = when {
-                        accountActionRunning -> R.string.mypage_account_action_running
-                        deleting -> R.string.mypage_delete_account
-                        else -> R.string.mypage_logout
-                    }
-                    Text(stringResource(label), color = if (deleting && !accountActionRunning) colors.error else Color.Unspecified)
-                }
-            },
-            dismissButton = {
-                TextButton(enabled = !accountActionRunning, onClick = dismiss) {
-                    Text(stringResource(R.string.mypage_account_action_cancel))
+        MyPageAccountDialog(
+            action = action,
+            state = accountActionState,
+            onConfirm = { onAccountAction(action) },
+            onDismiss = {
+                if (!accountActionRunning) {
+                    onDismissAccountActionError()
+                    accountAction = null
                 }
             },
         )
