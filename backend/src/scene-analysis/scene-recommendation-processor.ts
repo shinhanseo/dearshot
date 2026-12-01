@@ -96,14 +96,6 @@ export class SceneRecommendationProcessor implements SceneAnalysisProcessor {
         inputTokens: result.usage.inputTokens,
         outputTokens: result.usage.outputTokens,
       });
-      if (recommendations.length === 0) {
-        return {
-          outcome: "NEEDS_USER_SELECTION",
-          reasonCode: "LOW_RECOMMENDATION_CONFIDENCE",
-          sceneCandidates: [...new Set(candidates.flatMap((candidate) => candidate.sceneKeys))].slice(0, 5),
-          source: this.provider.providerName,
-        };
-      }
       const primary = recommendations[0];
       const choices = recommendations.map((item) => ({
         template: { id: item.templateId, version: item.templateVersion },

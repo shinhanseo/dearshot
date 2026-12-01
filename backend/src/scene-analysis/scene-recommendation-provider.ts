@@ -79,12 +79,12 @@ export const sceneRecommendationsSchema = z.object({
   recommendations: z.array(sceneRecommendationSchema).min(1).max(3),
 }).strict();
 
-/** Validate every choice before applying the confidence cutoff. Never pad with arbitrary templates. */
+/** Validate every choice before keeping a confident list or a single fallback. */
 export function validateSceneRecommendations(
   recommendations: SceneRecommendation[],
   candidates: RecommendationCandidate[],
   minimumConfidence: number,
-): SceneRecommendation[] {
+): [SceneRecommendation, ...SceneRecommendation[]] {
   const parsed = sceneRecommendationsSchema.safeParse({ recommendations });
   if (!parsed.success) {
     throw new SceneProviderError("PROVIDER_INVALID_RESPONSE", false, "VALIDATION");
@@ -105,9 +105,11 @@ export function validateSceneRecommendations(
     }
     seen.add(item.templateId);
   }
-  // The first item is the primary recommendation; do not silently promote alternatives.
-  if (recommendations[0].confidence < minimumConfidence) return [];
-  return recommendations.filter((item) => item.confidence >= minimumConfidence);
+  const [primary, ...alternatives] = recommendations;
+  if (primary.confidence < minimumConfidence) {
+    return [{ ...primary, reasonCode: "FALLBACK_BEST_FIT" }];
+  }
+  return [primary, ...alternatives.filter((item) => item.confidence >= minimumConfidence)];
 }
 
 export class MockSceneRecommendationProvider implements SceneRecommendationProvider {

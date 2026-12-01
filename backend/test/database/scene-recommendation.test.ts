@@ -203,14 +203,36 @@ describe("scene recommendation pipeline", { concurrency: 1 }, () => {
     assert.ok(provider.lastInput?.candidates.every((candidate) => candidate.templateVersion === 1));
   });
 
-  it("uses a terminal manual-selection state when confidence is too low", async () => {
+  it("completes with a single fallback when confidence is too low", async () => {
     const job = await createQueuedAnalysis();
-    assert.equal(await worker(new TestProvider(0.3)).runOnce(), true);
+    const provider = new TestProvider(0.3);
+    assert.equal(await worker(provider).runOnce(), true);
+    const primary = provider.lastInput?.candidates[0];
+    assert.ok(primary);
+    const [analysis] = await connection.db.select().from(sceneAnalyses)
+      .where(eq(sceneAnalyses.id, job.analysisId));
+    assert.equal(analysis.status, "COMPLETED");
+    assert.equal(analysis.result?.outcome, "RECOMMENDED");
+    assert.deepEqual(analysis.result?.scene, { sceneKey: primary.sceneKeys[0], confidence: 0.3 });
+    const fallback = {
+      template: { id: primary.templateId, version: primary.templateVersion },
+      reasonCode: "FALLBACK_BEST_FIT",
+    };
+    assert.deepEqual(analysis.result?.recommendation, fallback);
+    assert.deepEqual(analysis.result?.recommendations, [fallback]);
+  });
+
+  it("asks for manual selection when the catalog has no active scene candidates", async () => {
+    await connection.db.execute(sql`update scenes set active = false`);
+    const job = await createQueuedAnalysis();
+    const provider = new TestProvider();
+    assert.equal(await worker(provider).runOnce(), true);
     const [analysis] = await connection.db.select().from(sceneAnalyses)
       .where(eq(sceneAnalyses.id, job.analysisId));
     assert.equal(analysis.status, "NEEDS_USER_SELECTION");
     assert.equal(analysis.result?.outcome, "NEEDS_USER_SELECTION");
-    assert.equal(analysis.result?.reasonCode, "LOW_RECOMMENDATION_CONFIDENCE");
+    assert.equal(analysis.result?.reasonCode, "NO_TEMPLATE_CANDIDATES");
+    assert.equal(provider.lastInput, undefined);
   });
 
   it("rejects a provider choice outside the server allowlist and records the failure", async () => {

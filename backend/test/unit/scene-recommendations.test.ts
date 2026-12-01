@@ -33,9 +33,16 @@ describe("ranked scene recommendations", () => {
       assert.deepEqual(validateSceneRecommendations(items, candidates, 0.55), items);
     }
   });
-  it("filters low-confidence alternatives but requires a confident primary", () => {
-    assert.deepEqual(validateSceneRecommendations([choice(0), choice(1, 0.3)], candidates, 0.55), [choice(0)]);
-    assert.deepEqual(validateSceneRecommendations([choice(0, 0.3), choice(1)], candidates, 0.55), []);
+  it("keeps a primary at the cutoff and filters low-confidence alternatives", () => {
+    const primary = choice(0, 0.55);
+    assert.deepEqual(validateSceneRecommendations([primary, choice(1, 0.3)], candidates, 0.55), [primary]);
+  });
+  it("keeps only the provider's primary as a fallback when it is below the cutoff", () => {
+    const primary = choice(0, 0.3);
+    assert.deepEqual(
+      validateSceneRecommendations([primary, choice(1)], candidates, 0.55),
+      [{ ...primary, reasonCode: "FALLBACK_BEST_FIT" }],
+    );
   });
   it("rejects duplicate template IDs and mixed scenes, even below the cutoff", () => {
     rejects([choice(0), choice(0)], "PROVIDER_INCONSISTENT_RECOMMENDATIONS");
@@ -43,7 +50,7 @@ describe("ranked scene recommendations", () => {
   });
   it("validates every ID, version and scene against the allowlist", () => {
     for (const override of [{ templateId: "invented" }, { templateVersion: 999 }, { sceneKey: "cafe" }]) {
-      rejects([choice(0), { ...choice(1), ...override }], "PROVIDER_SELECTED_DISALLOWED_TEMPLATE");
+      rejects([choice(0, 0.3), { ...choice(1), ...override }], "PROVIDER_SELECTED_DISALLOWED_TEMPLATE");
     }
   });
   it("rejects empty or oversized lists and invalid confidence", () => {
