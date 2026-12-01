@@ -99,6 +99,9 @@
     <string name="camera_guide_visibility">가이드 표시</string>
     <string name="camera_guide_visibility_description">선만 숨겨도 선택한 구도는 유지돼요</string>
     <string name="camera_guide_reanalyze">현재 장면 다시 분석</string>
+    <string name="camera_guide_adjust_hint">한 손가락으로 이동\n두 손가락으로 크기 조절</string>
+    <string name="camera_guide_adjust_reset">초기화</string>
+    <string name="camera_guide_adjust_done">완료</string>
     <string name="template_selection_title">다른 구도 선택</string>
     <string name="template_selection_error">구도 목록을 불러오지 못했어요.</string>
     <string name="template_selection_empty">표시할 구도가 없어요.</string>

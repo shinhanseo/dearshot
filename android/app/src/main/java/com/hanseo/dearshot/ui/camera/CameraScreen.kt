@@ -2,6 +2,7 @@ package com.hanseo.dearshot.ui.camera
 
 import android.os.SystemClock
 import com.hanseo.dearshot.analysis.scene.AppScene
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,12 +42,14 @@ import com.hanseo.dearshot.ui.camera.component.CameraCaptureFeedbackHint
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureControls
 import com.hanseo.dearshot.ui.camera.component.CameraCaptureErrorDialog
 import com.hanseo.dearshot.ui.camera.component.CameraExampleIntro
+import com.hanseo.dearshot.ui.camera.component.CameraGuideEditControls
+import com.hanseo.dearshot.ui.camera.component.CameraGuideEditor
+import com.hanseo.dearshot.ui.camera.component.CameraGuideTransformState
 import com.hanseo.dearshot.ui.camera.component.CameraPermissionContent
 import com.hanseo.dearshot.ui.camera.component.CameraPreview
 import com.hanseo.dearshot.ui.camera.component.CameraRecommendationBanner
 import com.hanseo.dearshot.ui.camera.component.CameraScanOverlay
 import com.hanseo.dearshot.ui.camera.component.CameraScanStage
-import com.hanseo.dearshot.ui.camera.component.CameraTemplateOverlay
 import com.hanseo.dearshot.ui.camera.component.CameraTopBar
 import com.hanseo.dearshot.ui.camera.component.CameraZoomControls
 import com.hanseo.dearshot.ui.camera.permission.rememberCameraPermissionState
@@ -97,6 +100,16 @@ fun CameraScreen(
 
     val recommendedTemplate = manualTemplateState.template
         ?: (recommendationState as? CameraRecommendationUiState.Finished)?.template
+
+    val guideTransforms = remember { mutableMapOf<Pair<String, Int>, CameraGuideTransformState>() }
+    val guideTransform = remember(recommendedTemplate?.id, recommendedTemplate?.version) {
+        recommendedTemplate?.let { template ->
+            guideTransforms.getOrPut(template.id to template.version) { CameraGuideTransformState() }
+        }
+    }
+    var isGuideEditRequested by remember(recommendedTemplate?.id, recommendedTemplate?.version) {
+        mutableStateOf(false)
+    }
 
     var showCurrentTemplateExample by remember(
         recommendedTemplate?.id,
@@ -335,6 +348,16 @@ fun CameraScreen(
     val introAnalysisId = introRecommendation?.response?.analysisId
     var isDockingExample by remember(introAnalysisId) { mutableStateOf(false) }
 
+    val canEditGuide = permissionState.isGranted && cameraState.canCapture &&
+        !isScanning && introTemplate == null && recommendedTemplate?.guide?.isSupportedOverlay == true
+    val isGuideEditing = canEditGuide && showTemplateGuide && isGuideEditRequested
+    LaunchedEffect(canEditGuide, showTemplateGuide) {
+        if (!canEditGuide || !showTemplateGuide) isGuideEditRequested = false
+    }
+    BackHandler(enabled = isGuideEditing) {
+        isGuideEditRequested = false
+    }
+
     LaunchedEffect(activeRecommendation?.response?.analysisId, activeRecommendation?.selectedIndex) {
         activeRecommendation?.takeIf { it.selectedIndex != 0 }?.let {
             presentedAnalysisId = it.response.analysisId
@@ -403,17 +426,23 @@ fun CameraScreen(
                         onSceneAnalyzed = cameraState::updateSceneAnalysis,
                         onObjectsAnalyzed = cameraState::updateObjectAnalysis,
                         onRecommendationSnapshot = recommendationViewModel::onSnapshotReady,
-                        focusEnabled = cameraState.canCapture,
+                        onPreviewTap = { tap, size ->
+                            val hitGuide = canEditGuide && showTemplateGuide &&
+                                guideTransform?.containsSubjectTap(recommendedTemplate.guide, tap, size) == true
+                            if (hitGuide) isGuideEditRequested = true
+                            hitGuide
+                        },
+                        focusEnabled = cameraState.canCapture && !isGuideEditing,
                         modifier = Modifier.fillMaxSize(),
                     )
 
-                    if (showTemplateGuide) {
-                        recommendedTemplate?.let { template ->
-                            CameraTemplateOverlay(
-                                guide = template.guide,
-                                modifier = Modifier.matchParentSize(),
-                            )
-                        }
+                    if (showTemplateGuide && recommendedTemplate != null && guideTransform != null) {
+                        CameraGuideEditor(
+                            guide = recommendedTemplate.guide,
+                            state = guideTransform,
+                            isEditing = isGuideEditing,
+                            modifier = Modifier.matchParentSize(),
+                        )
                     }
 
                     val stage = scanStage
@@ -428,7 +457,15 @@ fun CameraScreen(
                         }
                     }
 
-                    if (stage != null) {
+                    if (isGuideEditing && guideTransform != null) {
+                        CameraGuideEditControls(
+                            onReset = guideTransform::reset,
+                            onDone = { isGuideEditRequested = false },
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                        )
+                    } else if (stage != null) {
                         val messages = stringArrayResource(R.array.camera_scan_messages)
 
                         val fallbackMessage =
@@ -542,9 +579,9 @@ fun CameraScreen(
 
             CameraCaptureControls(
                 photoCount = photoCount,
-                captureEnabled = permissionState.isGranted && cameraState.canCapture,
+                captureEnabled = permissionState.isGranted && cameraState.canCapture && !isGuideEditing,
                 isCapturing = cameraState.isCapturing,
-                switchCameraEnabled = permissionState.isGranted && cameraState.canSwitchCamera,
+                switchCameraEnabled = permissionState.isGranted && cameraState.canSwitchCamera && !isGuideEditing,
                 onOpenPhotos = onOpenPhotos,
                 onCapture = {
                     val guide = recommendedTemplate?.let { template ->

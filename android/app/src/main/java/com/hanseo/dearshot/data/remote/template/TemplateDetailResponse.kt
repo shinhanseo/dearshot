@@ -22,7 +22,16 @@ data class TemplateGuideResponse(
     val coordinateSpace: String,
     val referenceWidth: Int,
     val referenceHeight: Int,
+    val targetSubjectBox: TemplateGuideSubjectBox? = null,
 ) {
     val isSupportedOverlay: Boolean
         get() = type == "SVG_OVERLAY" || type == "RASTER_OVERLAY"
 }
+
+@Serializable
+data class TemplateGuideSubjectBox(
+    val left: Float,
+    val top: Float,
+    val right: Float,
+    val bottom: Float,
+)

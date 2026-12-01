@@ -29,6 +29,7 @@ import android.view.MotionEvent
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
 import com.hanseo.dearshot.analysis.scene.SceneClassification
 import com.hanseo.dearshot.analysis.recommendation.RecommendationSnapshot
@@ -45,6 +46,7 @@ fun CameraPreview(
     onSceneAnalyzed: (SceneClassification) -> Unit = {},
     onObjectsAnalyzed: (ObjectDetection?) -> Unit = {},
     onRecommendationSnapshot: (RecommendationSnapshot) -> Unit = {},
+    onPreviewTap: (Offset, IntSize) -> Boolean = { _, _ -> false },
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -60,6 +62,7 @@ fun CameraPreview(
     val currentFocusEnabled by rememberUpdatedState(
         focusEnabled
     )
+    val currentOnPreviewTap by rememberUpdatedState(onPreviewTap)
 
     val currentOnSceneAnalyzed by rememberUpdatedState(
         onSceneAnalyzed
@@ -248,16 +251,20 @@ fun CameraPreview(
                         return false
                     }
 
+                    val tap = Offset(event.x, event.y)
+                    if (currentOnPreviewTap(tap, IntSize(previewView.width, previewView.height))) {
+                        focusPosition = null
+                        previewView.performClick()
+                        return true
+                    }
+
                     val point = previewView.meteringPointFactory
                         .createPoint(
                             event.x,
                             event.y,
                         )
 
-                    focusPosition = Offset(
-                        x = event.x,
-                        y = event.y,
-                    )
+                    focusPosition = tap
 
                     focusSequence += 1
 
