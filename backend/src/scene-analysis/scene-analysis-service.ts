@@ -4,6 +4,7 @@ import type { AccessPrincipal } from "../auth/token-service.js";
 import type { Database } from "../db/client.js";
 import { imageUploads, sceneAnalyses } from "../db/schema/jobs.js";
 import { ApiError } from "../http/api-error.js";
+import { requireAiAnalysisConsent } from "../privacy/ai-analysis-consent.js";
 import { hashIdempotentRequest, type IdempotencyResult, IdempotencyService } from "../reliability/idempotency-service.js";
 import { UsageLimitService } from "../reliability/usage-limit-service.js";
 import type { UploadService } from "../uploads/upload-service.js";
@@ -30,6 +31,7 @@ export class SceneAnalysisService {
     ]);
     return this.idempotency.execute({
       userId: ownerUserId, scope: "POST /api/v1/scene-analyses", key: idempotencyKey, requestHash,
+      authorize: (transaction) => requireAiAnalysisConsent(transaction, ownerUserId, "share"),
     }, async (transaction) => {
       const now = this.clock();
       const [upload] = await transaction.select({

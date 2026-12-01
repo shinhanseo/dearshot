@@ -128,7 +128,7 @@ class CameraRecommendationViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             aiAnalysisPreference.collect { preference ->
-                if (preference == AiAnalysisPreference.Disabled) {
+                if (preference != AiAnalysisPreference.Enabled) {
                     requestJob?.cancel()
                     requestJob = null
                     switchJob?.cancel()

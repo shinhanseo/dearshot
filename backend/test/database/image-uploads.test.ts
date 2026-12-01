@@ -1,3 +1,5 @@
+import { AI_ANALYSIS_NOTICE_VERSION } from "../../src/privacy/ai-analysis-consent.js";
+import { AccountService } from "../../src/account/account-service.js";
 import assert from "node:assert/strict";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
@@ -50,11 +52,14 @@ let connection: DatabaseConnection;
 let tokenService: TokenService;
 let uploadRoot: string | undefined;
 
-async function createPrincipal(accountType: "GUEST" | "MEMBER" = "MEMBER") {
+async function createPrincipal(
+  accountType: "GUEST" | "MEMBER" = "MEMBER",
+  consentVersion: string | null = AI_ANALYSIS_NOTICE_VERSION,
+) {
   const userId = randomUUID();
   const sessionId = randomUUID();
   await connection.db.insert(users).values({ id: userId, accountType });
-  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR" });
+  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR", aiProcessingConsentVersion: consentVersion });
   await connection.db.insert(refreshSessions).values({
     id: sessionId,
     userId,
@@ -97,6 +102,7 @@ async function createUploadApp(overrides: Partial<ImageStorageConfig> = {}) {
     authConfig,
   );
   const app = createApp({
+    account: { service: new AccountService(connection.db, 7), tokenService },
     logger,
     checkDatabase: () => verifyDatabaseConnection(connection.pool),
     auth: {
@@ -147,6 +153,40 @@ describe("temporary image uploads", { concurrency: 1 }, () => {
   });
 
   after(async () => closeDatabaseConnection(connection.pool));
+
+  it("requires current consent before storing an image for guests and members", async () => {
+    const guest = await createPrincipal("GUEST", null);
+    const member = await createPrincipal("MEMBER", "v1");
+    const { app, root } = await createUploadApp();
+    const jpeg = await sharp({
+      create: { width: 16, height: 16, channels: 3, background: "#111111" },
+    }).jpeg().toBuffer();
+
+    for (const principal of [guest, member]) {
+      const key = randomUUID();
+      const upload = () => request(app).post("/api/v1/uploads")
+        .set("Authorization", `Bearer ${principal.token}`).set("Idempotency-Key", key)
+        .field("purpose", "SCENE_ANALYSIS")
+        .attach("image", jpeg, { filename: "photo.jpg", contentType: "image/jpeg" });
+      const changeConsent = (enabled: boolean, noticeVersion = AI_ANALYSIS_NOTICE_VERSION) =>
+        request(app).put("/api/v1/me/ai-analysis-consent")
+          .set("Authorization", `Bearer ${principal.token}`).send({ enabled, noticeVersion });
+
+      assert.equal((await changeConsent(true, "v1")).status, 400);
+      const denied = await upload();
+      assert.equal(denied.status, 403);
+      assert.equal(denied.body.code, "AI_CONSENT_REQUIRED");
+      assert.deepEqual(await filesBelow(root), []);
+
+      assert.equal((await changeConsent(true)).status, 204);
+      const accepted = await upload();
+      assert.equal(accepted.status, 201);
+      assert.equal((await changeConsent(false)).status, 204);
+      assert.equal((await upload()).status, 403);
+      assert.equal((await request(app).delete(`/api/v1/uploads/${accepted.body.uploadId}`)
+        .set("Authorization", `Bearer ${principal.token}`)).status, 204);
+    }
+  });
 
   it("sanitizes a valid image to a random private path and returns only public metadata", async () => {
     const principal = await createPrincipal("GUEST");

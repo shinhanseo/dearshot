@@ -25,7 +25,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,6 +60,9 @@ fun MyPageScreen(
     onBack: () -> Unit,
 ) {
     var showConsent by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(aiAnalysisPreference) {
+        if (aiAnalysisPreference == AiAnalysisPreference.Enabled) showConsent = false
+    }
     val isSaving = saveState == MyPageSaveState.Saving
     val aiAnalysisLabel = stringResource(R.string.mypage_ai_analysis)
     val colors = MaterialTheme.colorScheme
@@ -158,7 +163,7 @@ fun MyPageScreen(
                                         uncheckedThumbColor = colors.onSurfaceVariant,
                                     ),
                                     onCheckedChange = { enabled ->
-                                        if (enabled && aiAnalysisPreference == AiAnalysisPreference.NotDecided) {
+                                        if (enabled) {
                                             showConsent = true
                                         } else {
                                             onAiAnalysisChange(enabled)
@@ -174,6 +179,14 @@ fun MyPageScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
+                            if (saveState == MyPageSaveState.DisableFailed) {
+                                TextButton(
+                                    onClick = { onAiAnalysisChange(false) },
+                                    modifier = Modifier.padding(start = 48.dp),
+                                ) {
+                                    Text(stringResource(R.string.camera_ai_consent_retry_disable))
+                                }
+                            }
                         }
                     }
                 }
@@ -181,11 +194,14 @@ fun MyPageScreen(
         }
     }
 
-    if (showConsent && aiAnalysisPreference == AiAnalysisPreference.NotDecided) {
+    if (showConsent && aiAnalysisPreference != AiAnalysisPreference.Enabled) {
         AiAnalysisConsentDialog(
             isSaving = isSaving,
             saveFailed = saveState == MyPageSaveState.Failed,
-            onDecision = onAiAnalysisChange,
+            onDecision = { enabled ->
+                if (!enabled) showConsent = false
+                onAiAnalysisChange(enabled)
+            },
         )
     }
 }

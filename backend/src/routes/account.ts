@@ -5,13 +5,18 @@ import type { TokenService } from "../auth/token-service.js";
 import type { AccountService } from "../account/account-service.js";
 import { ApiError } from "../http/api-error.js";
 import { validateBody } from "../http/validation.js";
+import { AI_ANALYSIS_NOTICE_VERSION } from "../privacy/ai-analysis-consent.js";
 
 const preferencesSchema = z.strictObject({
   locale: z.string().min(2).max(35).optional(),
   defaultAspectRatio: z.enum(["4:3", "9:16", "1:1"]).optional(),
   allowLocationContext: z.boolean().optional(),
-  aiProcessingConsentVersion: z.string().min(1).max(32).nullable().optional(),
 }).refine((value) => Object.keys(value).length > 0, "At least one preference is required");
+
+const aiConsentSchema = z.strictObject({
+  enabled: z.boolean(),
+  noticeVersion: z.literal(AI_ANALYSIS_NOTICE_VERSION),
+});
 
 const parseDeletionId = (value: string | string[]) => {
   const parsed = z.uuid().safeParse(value);
@@ -29,6 +34,12 @@ export function createAccountRouter(
 ) {
   const router = Router();
   const authenticate = requireAccessToken(tokenService);
+
+  router.put("/me/ai-analysis-consent", authenticate, validateBody(aiConsentSchema), async (request, response) => {
+    response.setHeader("Cache-Control", "no-store");
+    await accountService.setAiAnalysisConsent(request.auth!, request.body.enabled);
+    response.status(204).send();
+  });
 
   router.patch("/me/preferences", authenticate, validateBody(preferencesSchema), async (request, response) => {
     response.setHeader("Cache-Control", "no-store");

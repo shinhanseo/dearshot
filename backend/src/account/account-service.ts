@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, eq, gt, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, exists, gt, inArray, isNull, sql } from "drizzle-orm";
 import type { Database } from "../db/client.js";
 import {
   accountDeletionRequests,
@@ -10,12 +10,12 @@ import {
 import { photoFeedbacks, sceneAnalyses } from "../db/schema/jobs.js";
 import { ApiError } from "../http/api-error.js";
 import type { AccessPrincipal } from "../auth/token-service.js";
+import { AI_ANALYSIS_NOTICE_VERSION } from "../privacy/ai-analysis-consent.js";
 
 export type PreferencePatch = {
   locale?: string;
   defaultAspectRatio?: "4:3" | "9:16" | "1:1";
   allowLocationContext?: boolean;
-  aiProcessingConsentVersion?: string | null;
 };
 
 export class AccountService {
@@ -41,6 +41,33 @@ export class AccountService {
       ...updated,
       aiProcessingConsentVersion: updated.aiProcessingConsentVersion ?? "unconfirmed",
     };
+  }
+
+  async setAiAnalysisConsent(principal: AccessPrincipal, enabled: boolean): Promise<void> {
+    const now = this.clock();
+    const activeSession = this.database.select({ id: refreshSessions.id })
+      .from(refreshSessions)
+      .innerJoin(users, eq(users.id, refreshSessions.userId))
+      .where(and(
+        eq(refreshSessions.id, principal.sid),
+        eq(users.id, principal.sub),
+        eq(users.status, "ACTIVE"),
+        eq(users.accountType, principal.principalType),
+        isNull(refreshSessions.revokedAt),
+        gt(refreshSessions.expiresAt, now),
+      ));
+    const [updated] = await this.database.update(userPreferences).set({
+      aiProcessingConsentVersion: enabled ? AI_ANALYSIS_NOTICE_VERSION : null,
+      updatedAt: now,
+    }).where(and(
+      eq(userPreferences.userId, principal.sub),
+      exists(activeSession),
+    )).returning({ userId: userPreferences.userId });
+    if (!updated) throw new ApiError({
+      statusCode: 401,
+      code: "INVALID_TOKEN",
+      message: "User session is no longer active",
+    });
   }
 
   async requestDeletion(principal: AccessPrincipal) {

@@ -1,10 +1,8 @@
 import { createHash } from "node:crypto";
 import { and, eq, lte } from "drizzle-orm";
-import type { Database } from "../db/client.js";
+import type { Database, DatabaseTransaction } from "../db/client.js";
 import { idempotencyRecords } from "../db/schema/analytics.js";
 import { ApiError } from "../http/api-error.js";
-
-type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 export type IdempotentResponse<T> = {
   statusCode: number;
@@ -26,13 +24,20 @@ export class IdempotencyService {
   ) {}
 
   async execute<T>(
-    options: { userId: string; scope: string; key: string; requestHash: string },
-    handler: (transaction: Transaction) => Promise<IdempotentResponse<T>>,
+    options: {
+      userId: string;
+      scope: string;
+      key: string;
+      requestHash: string;
+      authorize?: (transaction: DatabaseTransaction) => Promise<void>;
+    },
+    handler: (transaction: DatabaseTransaction) => Promise<IdempotentResponse<T>>,
   ): Promise<IdempotencyResult<T>> {
     const now = this.clock();
     const expiresAt = new Date(now.getTime() + this.ttlSeconds * 1_000);
 
     return this.database.transaction(async (transaction) => {
+      await options.authorize?.(transaction);
       await transaction
         .delete(idempotencyRecords)
         .where(

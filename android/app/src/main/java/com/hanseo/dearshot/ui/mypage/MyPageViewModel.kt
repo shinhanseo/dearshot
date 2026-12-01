@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 enum class MyPageAccount { Unknown, Guest, Member }
 
-enum class MyPageSaveState { Idle, Saving, Failed }
+enum class MyPageSaveState { Idle, Saving, Failed, DisableFailed }
 
 @HiltViewModel
 class MyPageViewModel @Inject constructor(
@@ -82,7 +82,7 @@ class MyPageViewModel @Inject constructor(
                 }
                 _saveState.value = MyPageSaveState.Idle
             } catch (_: IOException) {
-                _saveState.value = MyPageSaveState.Failed
+                _saveState.value = if (enabled) MyPageSaveState.Failed else MyPageSaveState.DisableFailed
             }
         }
     }

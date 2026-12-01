@@ -24,7 +24,7 @@ export function createUploadRouter(
     ...(ipRateLimiter ? [ipRateLimiter] : []),
     async (request, response, next) => {
       try {
-        const ownerUserId = await uploadService.resolveActivePrincipal(request.auth!);
+        const ownerUserId = await uploadService.resolveConsentingPrincipal(request.auth!);
         const idempotencyKey = idempotencyKeySchema.safeParse(request.get("Idempotency-Key"));
         if (!idempotencyKey.success) {
           throw new ApiError({

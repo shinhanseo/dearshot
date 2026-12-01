@@ -110,7 +110,7 @@
 |---:|---|---|
 | 400 | `INVALID_REQUEST` | 필드 누락, 형식 오류 |
 | 401 | `INVALID_TOKEN`, `TOKEN_EXPIRED` | 토큰이 없거나 유효하지 않음 |
-| 403 | `AUTH_REQUIRED`, `FORBIDDEN` | 회원 또는 관리자 권한 필요 |
+| 403 | `AUTH_REQUIRED`, `FORBIDDEN`, `AI_CONSENT_REQUIRED` | 권한이나 현재 AI 분석 안내에 대한 동의 필요 |
 | 404 | `RESOURCE_NOT_FOUND` | 대상 없음 |
 | 409 | `RESOURCE_CONFLICT`, `UPLOAD_ALREADY_USED` | 현재 상태와 요청이 충돌 |
 | 413 | `IMAGE_TOO_LARGE` | 이미지 제한 초과 |
@@ -326,12 +326,19 @@ Access Token은 15분, Refresh Token은 30일을 기본값으로 사용한다. �
 {
   "locale": "en-US",
   "defaultAspectRatio": "4:3",
-  "allowLocationContext": true,
-  "aiProcessingConsentVersion": "2026-09-01"
+  "allowLocationContext": true
 }
 ```
 
-### 5.3 회원 탈퇴
+### 5.3 AI 분석 동의
+
+`PUT /me/ai-analysis-consent`
+
+활성 게스트와 회원이 현재 안내의 동의 여부를 저장한다. 요청은 `{"enabled":true,"noticeVersion":"camera-ai-v2"}` 형식이고, 같은 버전과 `enabled:false`를 보내 동의를 철회할 수 있다. 성공 응답은 `204 No Content`다.
+
+현재 안내에 동의한 계정만 `POST /uploads`, `POST /scene-analyses`, `POST /photo-feedbacks`를 사용할 수 있다. 미동의, 철회 또는 이전 안내에만 동의한 상태에서는 `403 AI_CONSENT_REQUIRED`를 반환한다. 이미 접수한 작업의 상태 조회·취소와 미사용 업로드 삭제에는 기존 권한이 적용된다.
+
+### 5.4 회원 탈퇴
 
 `DELETE /me`
 

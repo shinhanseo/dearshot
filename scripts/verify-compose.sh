@@ -76,6 +76,12 @@ docker compose exec --no-TTY api node --input-type=module -e '
   });
   if (!guestResponse.ok) throw new Error(`Guest auth failed: ${guestResponse.status}`);
   const guest = await guestResponse.json();
+  const consentResponse = await fetch(`${base}/me/ai-analysis-consent`, {
+    method: "PUT",
+    headers: { authorization: `Bearer ${guest.accessToken}`, "content-type": "application/json" },
+    body: JSON.stringify({ enabled: true, noticeVersion: "camera-ai-v2" }),
+  });
+  if (consentResponse.status !== 204) throw new Error(`AI consent failed: ${consentResponse.status}`);
   const image = await sharp({
     create: { width: 16, height: 16, channels: 3, background: "#d45b42" },
   }).jpeg().toBuffer();

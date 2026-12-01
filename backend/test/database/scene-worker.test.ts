@@ -1,3 +1,4 @@
+import { AI_ANALYSIS_NOTICE_VERSION } from "../../src/privacy/ai-analysis-consent.js";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -43,7 +44,7 @@ async function createPrincipal() {
   const userId = randomUUID();
   const sessionId = randomUUID();
   await connection.db.insert(users).values({ id: userId, accountType: "GUEST" });
-  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR" });
+  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR", aiProcessingConsentVersion: AI_ANALYSIS_NOTICE_VERSION });
   await connection.db.insert(refreshSessions).values({
     id: sessionId, userId, installationId: randomUUID(), tokenHash: randomBytes(32).toString("hex"),
     tokenFamilyId: randomUUID(), expiresAt: new Date(Date.now() + 60_000),

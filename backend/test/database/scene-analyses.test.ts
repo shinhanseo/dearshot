@@ -1,3 +1,5 @@
+import { AI_ANALYSIS_NOTICE_VERSION } from "../../src/privacy/ai-analysis-consent.js";
+import { AccountService } from "../../src/account/account-service.js";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -42,7 +44,7 @@ async function createPrincipal(accountType: "GUEST" | "MEMBER" = "GUEST") {
   const userId = randomUUID();
   const sessionId = randomUUID();
   await connection.db.insert(users).values({ id: userId, accountType });
-  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR" });
+  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR", aiProcessingConsentVersion: AI_ANALYSIS_NOTICE_VERSION });
   await connection.db.insert(refreshSessions).values({
     id: sessionId, userId, installationId: randomUUID(), tokenHash: randomBytes(32).toString("hex"),
     tokenFamilyId: randomUUID(), expiresAt: new Date(Date.now() + 60_000),
@@ -67,6 +69,7 @@ function createContext() {
   const uploads = new UploadService(connection.db, storage, { ttlSeconds: 3_600 }, idempotency);
   const service = new SceneAnalysisService(connection.db, uploads, idempotency, new UsageLimitService(connection.db, limits), { retentionDays: 7, maxAttempts: 3, pollAfterMillis: 500 });
   const app = createApp({
+    account: { service: new AccountService(connection.db, 7), tokenService },
     logger, checkDatabase: () => verifyDatabaseConnection(connection.pool),
     sceneAnalysis: { service, tokenService },
   });
@@ -149,6 +152,21 @@ describe("scene analysis jobs", { concurrency: 1 }, () => {
     const conflict = await request(app).post("/api/v1/scene-analyses").set("Authorization", `Bearer ${principal.token}`).set("Idempotency-Key", key).send({ ...body, sceneRevision: 4 });
     assert.equal(conflict.status, 409);
     assert.equal(conflict.body.code, "IDEMPOTENCY_CONFLICT");
+
+    const revoked = await request(app).put("/api/v1/me/ai-analysis-consent")
+      .set("Authorization", `Bearer ${principal.token}`)
+      .send({ enabled: false, noticeVersion: AI_ANALYSIS_NOTICE_VERSION });
+    assert.equal(revoked.status, 204);
+    const unusedUpload = await createUpload(principal.userId);
+    const denied = await request(app).post("/api/v1/scene-analyses")
+      .set("Authorization", `Bearer ${principal.token}`).set("Idempotency-Key", randomUUID())
+      .send(payload(unusedUpload));
+    assert.equal(denied.status, 403);
+    assert.equal(denied.body.code, "AI_CONSENT_REQUIRED");
+    const deniedReplay = await request(app).post("/api/v1/scene-analyses")
+      .set("Authorization", `Bearer ${principal.token}`).set("Idempotency-Key", key).send(body);
+    assert.equal(deniedReplay.status, 403);
+    assert.equal((await connection.db.select().from(sceneAnalyses)).length, 1);
   });
 
   it("hides foreign uploads and rolls back usage for invalid purpose or expired uploads", async () => {

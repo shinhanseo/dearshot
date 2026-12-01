@@ -5,6 +5,7 @@ import type { Database } from "../db/client.js";
 import { refreshSessions, users } from "../db/schema/identity.js";
 import { imageUploads } from "../db/schema/jobs.js";
 import { ApiError } from "../http/api-error.js";
+import { requireAiAnalysisConsent } from "../privacy/ai-analysis-consent.js";
 import {
   hashIdempotentRequest,
   type IdempotencyResult,
@@ -52,6 +53,12 @@ export class UploadService {
       });
     }
     return principal.sub;
+  }
+
+  async resolveConsentingPrincipal(principal: AccessPrincipal): Promise<string> {
+    const userId = await this.resolveActivePrincipal(principal);
+    await requireAiAnalysisConsent(this.database, userId);
+    return userId;
   }
 
   async createReady(ownerUserId: string, purpose: UploadPurpose, image: StoredImage) {
@@ -114,6 +121,7 @@ export class UploadService {
           scope: "POST /api/v1/uploads",
           key: idempotencyKey,
           requestHash,
+          authorize: (transaction) => requireAiAnalysisConsent(transaction, ownerUserId, "share"),
         },
         async (transaction) => {
           const id = randomUUID();

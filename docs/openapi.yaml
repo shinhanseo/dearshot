@@ -303,6 +303,36 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
 
+  /me/ai-analysis-consent:
+    put:
+      tags: [User]
+      operationId: setAiAnalysisConsent
+      summary: AI 분석 동의 설정 또는 철회
+      description: 활성 게스트와 회원이 현재 안내 버전에 대한 동의를 설정합니다.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [enabled, noticeVersion]
+              properties:
+                enabled:
+                  type: boolean
+                noticeVersion:
+                  type: string
+                  const: camera-ai-v2
+      responses:
+        '204':
+          description: 동의 설정 저장 완료
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
   /account-deletions/{deletionId}:
     get:
       tags: [User]
@@ -371,6 +401,12 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: 현재 AI 분석 안내에 대한 동의가 필요합니다 (AI_CONSENT_REQUIRED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
         '409':
           $ref: '#/components/responses/Conflict'
         '413':
@@ -427,6 +463,12 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: 현재 AI 분석 안내에 대한 동의가 필요합니다 (AI_CONSENT_REQUIRED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
         '409':
           $ref: '#/components/responses/Conflict'
         '429':
@@ -495,6 +537,12 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: 현재 AI 분석 안내에 대한 동의가 필요합니다 (AI_CONSENT_REQUIRED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
         '409':
           $ref: '#/components/responses/Conflict'
         '429':
@@ -1352,9 +1400,6 @@ components:
           enum: ['4:3', '9:16', '1:1']
         allowLocationContext:
           type: boolean
-        aiProcessingConsentVersion:
-          type: [string, 'null']
-          maxLength: 32
 
     DeleteAccountResponse:
       type: object

@@ -1,3 +1,5 @@
+import { AI_ANALYSIS_NOTICE_VERSION } from "../../src/privacy/ai-analysis-consent.js";
+import { AccountService } from "../../src/account/account-service.js";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -95,7 +97,7 @@ async function createPrincipal() {
   const userId = randomUUID();
   const sessionId = randomUUID();
   await connection.db.insert(users).values({ id: userId, accountType: "GUEST" });
-  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR" });
+  await connection.db.insert(userPreferences).values({ userId, locale: "ko-KR", aiProcessingConsentVersion: AI_ANALYSIS_NOTICE_VERSION });
   await connection.db.insert(refreshSessions).values({
     id: sessionId, userId, installationId: randomUUID(), tokenHash: randomBytes(32).toString("hex"),
     tokenFamilyId: randomUUID(), expiresAt: new Date(Date.now() + 60_000),
@@ -137,7 +139,12 @@ function context() {
     { retentionDays: 7, maxAttempts: 1, pollAfterMillis: 500 },
   );
   return {
-    app: createApp({ logger, checkDatabase: () => verifyDatabaseConnection(connection.pool), photoFeedback: { service, tokenService } }),
+    app: createApp({
+      logger,
+      checkDatabase: () => verifyDatabaseConnection(connection.pool),
+      account: { service: new AccountService(connection.db, 7), tokenService },
+      photoFeedback: { service, tokenService },
+    }),
   };
 }
 
@@ -200,6 +207,19 @@ describe("photo feedback pipeline", { concurrency: 1 }, () => {
     assert.equal(replay.body.feedbackId, first.body.feedbackId);
     const [usage] = await connection.db.select().from(dailyUsage).where(eq(dailyUsage.userId, principal.userId));
     assert.equal(usage.photoFeedbackCount, 1);
+
+    const revoked = await request(app).put("/api/v1/me/ai-analysis-consent")
+      .set("Authorization", `Bearer ${principal.token}`)
+      .send({ enabled: false, noticeVersion: AI_ANALYSIS_NOTICE_VERSION });
+    assert.equal(revoked.status, 204);
+    const unusedUpload = await createUpload(principal.userId);
+    const denied = await createFeedback(app, principal.token, unusedUpload.id);
+    assert.equal(denied.status, 403);
+    assert.equal(denied.body.code, "AI_CONSENT_REQUIRED");
+    const deniedReplay = await request(app).post("/api/v1/photo-feedbacks")
+      .set("Authorization", `Bearer ${principal.token}`).set("Idempotency-Key", key).send(payload(upload.id));
+    assert.equal(deniedReplay.status, 403);
+    assert.equal((await connection.db.select().from(photoFeedbacks)).length, 1);
 
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const cancelled = await request(app).delete(`/api/v1/photo-feedbacks/${first.body.feedbackId}`)
