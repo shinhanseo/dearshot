@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.hanseo.dearshot.analysis.detection.YoloxDetector
 import com.hanseo.dearshot.analysis.scene.AppScene
 import com.hanseo.dearshot.analysis.scene.Places365Classifier
+import com.hanseo.dearshot.data.remote.scene.SceneAnalysisRequestMapper
 import javax.inject.Provider
 import org.junit.Assert.*
 import org.junit.Test
@@ -21,6 +22,28 @@ class CameraAnalysisSessionTest {
         )
         session.close()
         session.close()
+    }
+
+    @Test fun unknownSceneProducesJpegAndSendsRawPlacesCandidates() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val bitmap = Bitmap.createBitmap(480, 640, Bitmap.Config.ARGB_8888)
+        try {
+            CameraAnalysisSession(
+                Provider { Places365Classifier(context) },
+                Provider { YoloxDetector(context) },
+            ).use { session ->
+                val snapshot = session.createSnapshot(bitmap, "2026-11-02T00:00:00Z", AppScene.UNKNOWN)
+                assertEquals(AppScene.UNKNOWN, snapshot.scene)
+                assertTrue(snapshot.jpegBytes.isNotEmpty())
+                val request = SceneAnalysisRequestMapper().map(snapshot, "test-upload", 1, "ko-KR")
+                assertEquals(
+                    snapshot.sceneClassification.candidates.map { it.label },
+                    request.deviceAnalysis.sceneClassifier.candidates.map { it.label },
+                )
+            }
+        } finally {
+            bitmap.recycle()
+        }
     }
 
     @Test fun snapshotReusesModelsAndMatchesEncodedImage() {

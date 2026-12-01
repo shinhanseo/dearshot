@@ -44,7 +44,6 @@ class CameraAnalysisSession @Inject constructor(
     ): RecommendationSnapshot {
         check(!closed) { "Camera analysis session has been closed" }
         check(!bitmap.isRecycled)
-        require(expectedScene != AppScene.UNKNOWN)
 
         val jpegBytes = ByteArrayOutputStream().use { output ->
             check(bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)) {
@@ -59,7 +58,7 @@ class CameraAnalysisSession @Inject constructor(
             // 업로드할 JPEG와 모델이 분석하는 사진의 기준을 일치시킨다.
             val classification = classify(decoded)
             val mapped = sceneMapper.map(classification)
-            check(mapped.scene != AppScene.UNKNOWN && mapped.scene == expectedScene) {
+            check(expectedScene == AppScene.UNKNOWN || mapped.scene == expectedScene) {
                 "Scene changed: expected=$expectedScene, actual=${mapped.scene}"
             }
             val detection = detect(decoded)
