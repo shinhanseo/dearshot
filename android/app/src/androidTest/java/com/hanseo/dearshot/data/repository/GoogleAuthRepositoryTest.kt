@@ -49,6 +49,15 @@ class GoogleAuthRepositoryTest {
     private val repository = AuthRepository(api, InstallationStore(context), AppInfoProvider(context), tokens,
         object : SessionApi {
             override suspend fun getMe(authorization: String): Response<SessionProfileResponse> = error("Fresh login must not query me")
+            override suspend fun setAiAnalysisConsent(
+                authorization: String,
+                request: AiAnalysisConsentRequest,
+            ): Response<Unit> = error("Unused")
+            override suspend fun logout(
+                authorization: String,
+                request: RefreshTokenRequest,
+            ): Response<Unit> = error("Unused")
+            override suspend fun requestAccountDeletion(authorization: String): Response<Unit> = error("Unused")
         })
 
     @After fun cleanup() = runBlocking {
