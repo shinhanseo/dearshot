@@ -1,0 +1,18 @@
+{
+	default_sni {$DEARSHOT_PUBLIC_HOST}
+}
+
+{$DEARSHOT_PUBLIC_HOST} {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			profile shortlived
+		}
+	}
+
+	reverse_proxy api:3000
+}
+
+api.dearshot.kr {
+	reverse_proxy api:3000
+}
