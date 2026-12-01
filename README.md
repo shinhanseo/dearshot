@@ -37,7 +37,7 @@ DearShot은 **장소 인식 → 구도 추천 → 오버레이 촬영**을 하�
 ## Demo
 
 <p align="center">
-  <img src="./docs/screens/camera-recommendation-demo.gif" width="300" alt="Android 실기기에서 카페 장면 인식, 서버 구도 추천, 인물 오버레이 표시까지 이어지는 실제 동작" />
+  <img src="./docs/screens/camera-recommendation-demo.gif" width="300" alt="2026-12-01 최신 시연: 카페 장면 인식, 구도 추천, 오버레이 이동·크기 조절과 구도 전환" />
 </p>
 
 <p align="center">
@@ -46,9 +46,9 @@ DearShot은 **장소 인식 → 구도 추천 → 오버레이 촬영**을 하�
   · <a href="./docs/design/scene-analysis-motion-v2.gif">Figma 디자인 모션</a>
 </p>
 
-**장소·객체 인식 → 서버 구도 추천 → 투명 오버레이 표시**까지 연결한 Android 실기기 녹화입니다. 2026-11-04 카페 예시 사진을 화면에 띄워 카메라로 비추며 테스트한 영상으로, 실제 카페 현장 촬영이나 최신 UI 전체의 검증 영상은 아닙니다. 시스템 상태·내비게이션 바를 제외하고 추천 흐름 약 7초를 담았습니다.
+**2026-12-01 최신 시연 영상 · 약 33초**
 
-현재는 탐색 안내, 스캔 진행 애니메이션과 재분석 흐름을 다듬고 있습니다.
+카페 장면 인식부터 구도 추천, 예시 사진과 투명 오버레이 표시까지 이어지는 Android 실기기 녹화입니다. 오버레이의 위치·크기 조절과 다른 구도로 전환하는 흐름도 확인할 수 있습니다.
 
 ## Key Features
 
