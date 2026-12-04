@@ -16,6 +16,10 @@ val apiBaseUrl = providers.gradleProperty("dearshotApiBaseUrl")
     .getOrElse("")
     .trim()
 
+val amplitudeApiKey = providers.gradleProperty("dearshotAmplitudeApiKey")
+    .getOrElse("")
+    .trim()
+
 if (apiBaseUrl.isNotEmpty()) {
     val parsedUrl = URI(apiBaseUrl)
     require(parsedUrl.scheme in setOf("http", "https") && parsedUrl.host != null && parsedUrl.userInfo == null) {
@@ -73,6 +77,8 @@ android {
         manifestPlaceholders["kakaoLoginScheme"] =
             "kakao$kakaoNativeAppKey"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+
+        buildConfigField("String", "AMPLITUDE_API_KEY", "\"$amplitudeApiKey\"")
     }
 
     buildTypes {
