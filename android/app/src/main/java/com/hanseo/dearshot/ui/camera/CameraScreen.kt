@@ -392,7 +392,16 @@ fun CameraScreen(
                 showThumbnailImage = introTemplate == null,
                 makeRoomForThumbnail = introTemplate == null || isDockingExample,
                 onThumbnailCenterChanged = { thumbnailCenter = it },
-                onExampleClick = { showCurrentTemplateExample = true },
+                onExampleClick = {
+                    val template = recommendedTemplate
+                    if (template != null && !isScanning && !showCurrentTemplateExample) {
+                        showCurrentTemplateExample = true
+                        recommendationViewModel.onTemplateExampleOpened(
+                            templateId = template.id,
+                            isManual = manualTemplateState.template != null,
+                        )
+                    }
+                },
                 flashEnabled = cameraState.flashEnabled,
                 flashAvailable =
                     permissionState.isGranted && cameraState.canChangeFlash,

@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.hanseo.dearshot.analytics.AnalyticsTracker
 
 data class ManualTemplateUiState(
     val template: TemplateDetailResponse? = null,
@@ -70,6 +71,7 @@ class CameraRecommendationViewModel @Inject constructor(
     private val appInfoProvider: AppInfoProvider,
     private val templateRepository: TemplateRepository,
     private val aiAnalysisPreferencesStore: AiAnalysisPreferencesStore,
+    private val analyticsTracker: AnalyticsTracker,
 ) : ViewModel() {
 
     val aiAnalysisPreference = aiAnalysisPreferencesStore.preference.stateIn<AiAnalysisPreference?>(
@@ -479,4 +481,18 @@ class CameraRecommendationViewModel @Inject constructor(
                 error = null,
             )
     }
+
+    fun onTemplateExampleOpened(
+        templateId: String,
+        isManual: Boolean,
+    ) {
+        analyticsTracker.track(
+            eventName = "template_example_opened",
+            properties = mapOf(
+                "template_id" to templateId,
+                "guide_source" to if (isManual) "manual" else "auto",
+            ),
+        )
+    }
+
 }
