@@ -145,4 +145,3 @@ dependencies {
     implementation(libs.amplitude.analytics)
 }
 
-g
