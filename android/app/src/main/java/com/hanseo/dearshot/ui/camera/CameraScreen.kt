@@ -142,7 +142,7 @@ fun CameraScreen(
         mutableStateOf(false)
     }
 
-    fun openTemplateSelection() {
+    fun openTemplateSelection(entryPoint: String) {
         if (showTemplateSelection) {
             return
         }
@@ -168,6 +168,7 @@ fun CameraScreen(
         templateSelectionViewModel.loadTemplates(scene = initialSceneKey)
 
         showTemplateSelection = true
+        recommendationViewModel.onTemplatePickerOpened(entryPoint)
     }
 
     LaunchedEffect(manualTemplateState.applicationVersion) {
@@ -410,7 +411,7 @@ fun CameraScreen(
                     if (recommendedTemplate != null && !isScanning) {
                         showGuideSettings = true
                     } else {
-                        openTemplateSelection()
+                        openTemplateSelection(entryPoint = "camera_top_bar")
                     }
                 },
                 onMyPageClick = onOpenMyPage,
@@ -527,7 +528,9 @@ fun CameraScreen(
                             manualSelectionLabel = stringResource(
                                 R.string.camera_scan_manual_selection,
                             ),
-                            onManualSelection = ::openTemplateSelection,
+                            onManualSelection = {
+                                openTemplateSelection(entryPoint = "scan_overlay")
+                            },
                             modifier = Modifier.matchParentSize(),
                         )
                     } else {
@@ -536,7 +539,9 @@ fun CameraScreen(
                                 onRetry = {
                                     restartRecommendation()
                                 },
-                                onSelectManually = ::openTemplateSelection,
+                                onSelectManually = {
+                                    openTemplateSelection(entryPoint = "recommendation_banner")
+                                },
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
                                     .padding(
@@ -658,7 +663,9 @@ fun CameraScreen(
                 onDismiss = {
                     showGuideSettings = false
                 },
-                onSelectTemplate = ::openTemplateSelection,
+                onSelectTemplate = {
+                    openTemplateSelection(entryPoint = "guide_settings")
+                },
                 onReanalyze = {
                     restartRecommendation()
                 },

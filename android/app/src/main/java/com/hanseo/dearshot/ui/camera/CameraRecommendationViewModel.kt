@@ -495,4 +495,10 @@ class CameraRecommendationViewModel @Inject constructor(
         )
     }
 
+    fun onTemplatePickerOpened(entryPoint: String) {
+        analyticsTracker.track(
+            eventName = "template_picker_opened",
+            properties = mapOf("entry_point" to entryPoint)
+        )
+    }
 }
