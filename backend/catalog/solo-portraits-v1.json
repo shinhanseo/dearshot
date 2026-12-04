@@ -1,0 +1,2787 @@
+{
+  "catalogVersion": "solo-portraits-2026-12-04-v1",
+  "scenes": [
+    {
+      "key": "cafe",
+      "active": true,
+      "thumbnailPath": "templates/cafe-terrace-relax/v1/thumbnail.webp",
+      "sortOrder": 2,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "카페"
+        },
+        "en-US": {
+          "displayName": "Cafe"
+        }
+      }
+    },
+    {
+      "key": "green-space",
+      "active": true,
+      "thumbnailPath": "templates/green-picnic-pause/v1/thumbnail.webp",
+      "sortOrder": 3,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "공원 · 초록 공간"
+        },
+        "en-US": {
+          "displayName": "Green space"
+        }
+      }
+    },
+    {
+      "key": "urban-street",
+      "active": true,
+      "thumbnailPath": "templates/urban-alley-look-back/v1/thumbnail.webp",
+      "sortOrder": 4,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "거리 · 도시 공간"
+        },
+        "en-US": {
+          "displayName": "Urban street"
+        }
+      }
+    },
+    {
+      "key": "waterfront",
+      "active": true,
+      "thumbnailPath": "templates/shoreline-sunset-walk/v1/thumbnail.webp",
+      "sortOrder": 1,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "바다 · 물가"
+        },
+        "en-US": {
+          "displayName": "Waterfront"
+        }
+      }
+    },
+    {
+      "key": "flower-greenhouse",
+      "active": true,
+      "thumbnailPath": "templates/flower-sky/v4/thumbnail.webp",
+      "sortOrder": 5,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "꽃밭 · 온실"
+        },
+        "en-US": {
+          "displayName": "Flower field & greenhouse"
+        }
+      }
+    },
+    {
+      "key": "hanok-alley",
+      "active": true,
+      "thumbnailPath": "templates/hanok-door-porch/v4/thumbnail.webp",
+      "sortOrder": 6,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "한옥 · 골목"
+        },
+        "en-US": {
+          "displayName": "Hanok & traditional alley"
+        }
+      }
+    },
+    {
+      "key": "stairs-architecture",
+      "active": true,
+      "thumbnailPath": "templates/stairs-seated-high-angle/v4/thumbnail.webp",
+      "sortOrder": 7,
+      "localizations": {
+        "ko-KR": {
+          "displayName": "계단 · 건축"
+        },
+        "en-US": {
+          "displayName": "Stairs & architecture"
+        }
+      }
+    },
+    {
+      "key": "library",
+      "active": true,
+      "sortOrder": 8,
+      "thumbnailPath": "templates/library-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "서점 · 도서관"
+        },
+        "en-US": {
+          "displayName": "Bookstore & library"
+        }
+      }
+    },
+    {
+      "key": "museum",
+      "active": true,
+      "sortOrder": 9,
+      "thumbnailPath": "templates/museum-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "미술관 · 전시실"
+        },
+        "en-US": {
+          "displayName": "Museum & gallery"
+        }
+      }
+    },
+    {
+      "key": "greenhouse",
+      "active": true,
+      "sortOrder": 10,
+      "thumbnailPath": "templates/greenhouse-01/v1/thumbnail.webp",
+      "localizations": {
+        "ko-KR": {
+          "displayName": "실내 온실"
+        },
+        "en-US": {
+          "displayName": "Indoor greenhouse"
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "cafe-solo-coffee-in-side-light",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 218,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/cafe-solo-coffee-in-side-light/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-solo-coffee-in-side-light/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-solo-coffee-in-side-light/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0,
+                "top": 0.241146,
+                "right": 0.802778,
+                "bottom": 0.977083
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "빛 한 줄, 커피 한 잔",
+              "summary": "몸을 옆으로 돌리고 양손으로 컵을 감싼 채, 컵 쪽으로 시선을 내려요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "몸을 옆으로 돌리고 양손으로 컵을 감싼 채, 컵 쪽으로 시선을 내려요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Coffee in Side Light",
+              "summary": "Turn sideways, wrap both hands around the cup, and lower your gaze toward it.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Turn sideways, wrap both hands around the cup, and lower your gaze toward it."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-solo-coffee-pour",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 219,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/cafe-solo-coffee-pour/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-solo-coffee-pour/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-solo-coffee-pour/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.143519,
+                "top": 0.072396,
+                "right": 0.790741,
+                "bottom": 0.982813
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "커피가 떨어지는 순간",
+              "summary": "컵을 가슴 높이에 들고, 주전자 끝과 컵 사이에 흐르는 커피가 보이게 해요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "컵을 가슴 높이에 들고, 주전자 끝과 컵 사이에 흐르는 커피가 보이게 해요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "The Coffee Pour",
+              "summary": "Hold the cup at chest height and leave a clear gap where the coffee pours into it.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Hold the cup at chest height and leave a clear gap where the coffee pours into it."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-solo-window-coffee-pause",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 220,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/cafe-solo-window-coffee-pause/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-solo-window-coffee-pause/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-solo-window-coffee-pause/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.150926,
+                "top": 0.126563,
+                "right": 0.863889,
+                "bottom": 0.910938
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "창가에 머무는 한 잔",
+              "summary": "몸은 창 쪽으로 비스듬히 돌리고, 컵을 턱 아래로 들어 창밖을 봐요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "몸은 창 쪽으로 비스듬히 돌리고, 컵을 턱 아래로 들어 창밖을 봐요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Coffee Break by the Window",
+              "summary": "Turn slightly toward the window, lift the cup just below your chin, and look outside.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Turn slightly toward the window, lift the cup just below your chin, and look outside."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-solo-counter-coffee",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 221,
+      "scenes": [
+        {
+          "key": "cafe",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/cafe-solo-counter-coffee/v1/preview.webp",
+          "thumbnailPath": "templates/cafe-solo-counter-coffee/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/cafe-solo-counter-coffee/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.364815,
+                "top": 0.194792,
+                "right": 0.966667,
+                "bottom": 0.886979
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "카운터 끝에서",
+              "summary": "카운터를 비스듬히 바라보고, 컵을 받는 손 쪽으로 체중을 살짝 옮겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "카운터를 비스듬히 바라보고, 컵을 받는 손 쪽으로 체중을 살짝 옮겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "At the End of the Counter",
+              "summary": "Face the counter at an angle and shift your weight slightly toward the hand picking up the cup.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Face the counter at an angle and shift your weight slightly toward the hand picking up the cup."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-space-solo-curving-path",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 222,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/green-space-solo-curving-path/v1/preview.webp",
+          "thumbnailPath": "templates/green-space-solo-curving-path/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-space-solo-curving-path/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.322222,
+                "top": 0.484375,
+                "right": 0.433333,
+                "bottom": 0.667188
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "길이 굽는 자리",
+              "summary": "길이 굽기 직전에 등을 보이고, 한쪽 뒤꿈치를 들어 걷는 순간을 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "길이 굽기 직전에 등을 보이고, 한쪽 뒤꿈치를 들어 걷는 순간을 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Where the Path Bends",
+              "summary": "Face away just before the bend and lift one heel. Leave a sweep of path in front of the camera.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Face away just before the bend and lift one heel. Leave a sweep of path in front of the camera."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-space-solo-blanket-overhead",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 223,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/green-space-solo-blanket-overhead/v1/preview.webp",
+          "thumbnailPath": "templates/green-space-solo-blanket-overhead/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-space-solo-blanket-overhead/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.300926,
+                "top": 0.260938,
+                "right": 0.82963,
+                "bottom": 0.848958
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "잔디에 누운 오후",
+              "summary": "돗자리에 대각선으로 누워 손을 머리 뒤에 두고, 한쪽 무릎만 세워요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "돗자리에 대각선으로 누워 손을 머리 뒤에 두고, 한쪽 무릎만 세워요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "An Afternoon on the Grass",
+              "summary": "Lie diagonally on the blanket with your hands behind your head and bend one knee.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Lie diagonally on the blanket with your hands behind your head and bend one knee."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-space-solo-tree-shadow-step",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 224,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/green-space-solo-tree-shadow-step/v1/preview.webp",
+          "thumbnailPath": "templates/green-space-solo-tree-shadow-step/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-space-solo-tree-shadow-step/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.565741,
+                "top": 0.282813,
+                "right": 0.99537,
+                "bottom": 0.683333
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "나무 그림자 건너기",
+              "summary": "나무 그림자를 옆으로 가로지르며 앞발을 내딛는 순간을 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "나무 그림자를 옆으로 가로지르며 앞발을 내딛는 순간을 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Across the Tree Shadows",
+              "summary": "Walk across the shadows in profile and take the photo as your front foot steps out.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk across the shadows in profile and take the photo as your front foot steps out."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-space-solo-trail-turn-back",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 225,
+      "scenes": [
+        {
+          "key": "green-space",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/green-space-solo-trail-turn-back/v1/preview.webp",
+          "thumbnailPath": "templates/green-space-solo-trail-turn-back/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/green-space-solo-trail-turn-back/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.377778,
+                "top": 0.208333,
+                "right": 0.848148,
+                "bottom": 0.91875
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "걷다 뒤돌아본 순간",
+              "summary": "몸은 진행 방향으로 두고, 뒤꿈치를 든 채 고개만 카메라 쪽으로 돌려요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "몸은 진행 방향으로 두고, 뒤꿈치를 든 채 고개만 카메라 쪽으로 돌려요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Look Back on the Trail",
+              "summary": "Keep your body pointed down the path, lift your rear heel, and turn your head toward the camera.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Keep your body pointed down the path, lift your rear heel, and turn your head toward the camera."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-street-solo-puddle-walk",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 226,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/urban-street-solo-puddle-walk/v1/preview.webp",
+          "thumbnailPath": "templates/urban-street-solo-puddle-walk/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-street-solo-puddle-walk/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.284259,
+                "top": 0.128646,
+                "right": 0.680556,
+                "bottom": 0.503125
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "빗물 속 도시",
+              "summary": "손을 코트 주머니에 넣고 옆으로 걸어요. 카메라를 낮춰 발끝과 물웅덩이 반사를 함께 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "손을 코트 주머니에 넣고 옆으로 걸어요. 카메라를 낮춰 발끝과 물웅덩이 반사를 함께 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "City in the Rainwater",
+              "summary": "Walk sideways with your hands in your pockets. Lower the camera to include your feet and reflection.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk sideways with your hands in your pockets. Lower the camera to include your feet and reflection."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-street-solo-wall-shadow",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 227,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/urban-street-solo-wall-shadow/v1/preview.webp",
+          "thumbnailPath": "templates/urban-street-solo-wall-shadow/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-street-solo-wall-shadow/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.038889,
+                "top": 0.280208,
+                "right": 0.374074,
+                "bottom": 0.882813
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "벽에 걸린 그림자",
+              "summary": "벽과 나란히 서고 손을 이마 옆으로 들어, 벽에 손과 얼굴 그림자를 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "벽과 나란히 서고 손을 이마 옆으로 들어, 벽에 손과 얼굴 그림자를 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Shadow on the Wall",
+              "summary": "Stand parallel to the wall and lift a hand to your brow so the shadow shows both your hand and face.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stand parallel to the wall and lift a hand to your brow so the shadow shows both your hand and face."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-street-solo-bus-shelter-glance",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 228,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/urban-street-solo-bus-shelter-glance/v1/preview.webp",
+          "thumbnailPath": "templates/urban-street-solo-bus-shelter-glance/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-street-solo-bus-shelter-glance/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.269444,
+                "top": 0.222917,
+                "right": 0.623148,
+                "bottom": 0.856771
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "정류장에서 건너편 보기",
+              "summary": "기둥에 어깨를 가볍게 대고 발목을 교차한 뒤, 오는 방향을 바라봐요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "기둥에 어깨를 가볍게 대고 발목을 교차한 뒤, 오는 방향을 바라봐요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Glance from the Bus Shelter",
+              "summary": "Rest one shoulder against a post, cross your ankles lightly, and look down the street.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Rest one shoulder against a post, cross your ankles lightly, and look down the street."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-street-solo-night-sign-glance",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 229,
+      "scenes": [
+        {
+          "key": "urban-street",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/urban-street-solo-night-sign-glance/v1/preview.webp",
+          "thumbnailPath": "templates/urban-street-solo-night-sign-glance/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/urban-street-solo-night-sign-glance/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.157407,
+                "top": 0.213542,
+                "right": 0.592593,
+                "bottom": 0.921354
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "야간 간판 아래",
+              "summary": "간판 쪽으로 얼굴을 살짝 돌리고, 손은 허리 가까이 자연스럽게 모아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "간판 쪽으로 얼굴을 살짝 돌리고, 손은 허리 가까이 자연스럽게 모아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Under the Night Sign",
+              "summary": "Turn your face toward the sign and keep your hands loosely together near your waist.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Turn your face toward the sign and keep your hands loosely together near your waist."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterfront-solo-shore-reflection",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 230,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 2
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/waterfront-solo-shore-reflection/v1/preview.webp",
+          "thumbnailPath": "templates/waterfront-solo-shore-reflection/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/waterfront-solo-shore-reflection/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.592593,
+                "top": 0.296875,
+                "right": 0.718519,
+                "bottom": 0.595313
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "모래 위 두 번째 실루엣",
+              "summary": "카메라를 등지고 한쪽 다리에 체중을 실어요. 젖은 모래에 비친 모습까지 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "카메라를 등지고 한쪽 다리에 체중을 실어요. 젖은 모래에 비친 모습까지 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Second Silhouette in the Sand",
+              "summary": "Face the sea and put your weight on one leg. Leave enough wet sand below your feet for the reflection.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Face the sea and put your weight on one leg. Leave enough wet sand below your feet for the reflection."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterfront-solo-foam-diagonal",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 231,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 3
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/waterfront-solo-foam-diagonal/v1/preview.webp",
+          "thumbnailPath": "templates/waterfront-solo-foam-diagonal/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/waterfront-solo-foam-diagonal/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.546296,
+                "top": 0.1875,
+                "right": 0.840741,
+                "bottom": 0.570833
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "포말이 그리는 사선",
+              "summary": "파도와 거리를 두고 옆으로 한 걸음 내디뎌요. 발끝에서 바닷물까지 사선을 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "파도와 거리를 두고 옆으로 한 걸음 내디뎌요. 발끝에서 바닷물까지 사선을 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Where the Foam Draws a Diagonal",
+              "summary": "Step sideways on dry sand and leave a diagonal from your feet to the edge of the water.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Step sideways on dry sand and leave a diagonal from your feet to the edge of the water."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterfront-solo-promenade-point",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 232,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 4
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/waterfront-solo-promenade-point/v1/preview.webp",
+          "thumbnailPath": "templates/waterfront-solo-promenade-point/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/waterfront-solo-promenade-point/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.449074,
+                "top": 0.377604,
+                "right": 0.687037,
+                "bottom": 0.733333
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "난간에서 짚어보는 바다",
+              "summary": "난간 옆에 비스듬히 서서 한 손으로 먼 바다를 가리켜요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "난간 옆에 비스듬히 서서 한 손으로 먼 바다를 가리켜요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Pointing Out to Sea",
+              "summary": "Stand at an angle beside the rail and point out toward the distant water.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stand at an angle beside the rail and point out toward the distant water."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterfront-solo-seated-seaside",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 233,
+      "scenes": [
+        {
+          "key": "waterfront",
+          "sortOrder": 5
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/waterfront-solo-seated-seaside/v1/preview.webp",
+          "thumbnailPath": "templates/waterfront-solo-seated-seaside/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/waterfront-solo-seated-seaside/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0,
+                "top": 0.469271,
+                "right": 0.734259,
+                "bottom": 0.796875
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "모래 위에 앉아 바다 보기",
+              "summary": "한쪽 무릎을 세우고 그 위에 팔을 얹은 뒤, 고개를 바다 쪽으로 돌려요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "한쪽 무릎을 세우고 그 위에 팔을 얹은 뒤, 고개를 바다 쪽으로 돌려요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Seat by the Sea",
+              "summary": "Raise one knee, rest your forearm on it, and turn your head toward the sea.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Raise one knee, rest your forearm on it, and turn your head toward the sea."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-greenhouse-solo-flower-rows",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 234,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/flower-greenhouse-solo-flower-rows/v1/preview.webp",
+          "thumbnailPath": "templates/flower-greenhouse-solo-flower-rows/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-greenhouse-solo-flower-rows/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.373148,
+                "top": 0.327604,
+                "right": 0.659259,
+                "bottom": 0.818229
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "꽃줄을 따라",
+              "summary": "꽃 사이 통로에서 카메라를 등지고 걸어요. 어깨와 발끝이 꽃에 가리지 않게 해요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "꽃 사이 통로에서 카메라를 등지고 걸어요. 어깨와 발끝이 꽃에 가리지 않게 해요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Between the Flower Rows",
+              "summary": "Walk away along the path between the flowers, keeping your shoulders and shoes visible.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk away along the path between the flowers, keeping your shoulders and shoes visible."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-greenhouse-solo-flower-height",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 235,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/flower-greenhouse-solo-flower-height/v1/preview.webp",
+          "thumbnailPath": "templates/flower-greenhouse-solo-flower-height/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-greenhouse-solo-flower-height/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.116667,
+                "top": 0.218229,
+                "right": 0.915741,
+                "bottom": 0.881771
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "꽃의 높이에서",
+              "summary": "꽃 높이로 무릎을 굽히고, 얼굴을 옆으로 들어 꽃 너머 표정이 보이게 해요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "꽃 높이로 무릎을 굽히고, 얼굴을 옆으로 들어 꽃 너머 표정이 보이게 해요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "At Flower Height",
+              "summary": "Bend your knees to flower height and lift your face to the side so it stays visible.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Bend your knees to flower height and lift your face to the side so it stays visible."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-greenhouse-solo-flower-fingertips",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 236,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/flower-greenhouse-solo-flower-fingertips/v1/preview.webp",
+          "thumbnailPath": "templates/flower-greenhouse-solo-flower-fingertips/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-greenhouse-solo-flower-fingertips/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0,
+                "top": 0.175,
+                "right": 0.921296,
+                "bottom": 0.931771
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "꽃 한 송이와 손끝",
+              "summary": "쪼그려 앉아 손끝을 꽃 가까이 가져가고, 시선은 손끝을 따라가요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "쪼그려 앉아 손끝을 꽃 가까이 가져가고, 시선은 손끝을 따라가요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Flower at Your Fingertips",
+              "summary": "Crouch near a bloom, bring your hand close, and follow your fingertips with your eyes.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Crouch near a bloom, bring your hand close, and follow your fingertips with your eyes."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower-greenhouse-solo-backlit-bloom",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 237,
+      "scenes": [
+        {
+          "key": "flower-greenhouse",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/flower-greenhouse-solo-backlit-bloom/v1/preview.webp",
+          "thumbnailPath": "templates/flower-greenhouse-solo-backlit-bloom/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/flower-greenhouse-solo-backlit-bloom/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.106481,
+                "top": 0.045833,
+                "right": 0.610185,
+                "bottom": 0.978125
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "역광에 드러난 꽃잎",
+              "summary": "몸은 꽃밭 쪽으로 두고 얼굴만 카메라로 반쯤 돌려 역광을 살려요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "몸은 꽃밭 쪽으로 두고 얼굴만 카메라로 반쯤 돌려 역광을 살려요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Backlit Petals",
+              "summary": "Face the flower field and turn only your head halfway back toward the camera to catch the rim light.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Face the flower field and turn only your head halfway back toward the camera to catch the rim light."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-alley-solo-hanok-roofline",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 238,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/hanok-alley-solo-hanok-roofline/v1/preview.webp",
+          "thumbnailPath": "templates/hanok-alley-solo-hanok-roofline/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-alley-solo-hanok-roofline/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.194444,
+                "top": 0.317708,
+                "right": 0.593519,
+                "bottom": 0.929167
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "기와 너머의 서울",
+              "summary": "한 발을 앞으로 두고 한 손으로 지붕선을 가리켜요. 손끝 위에 도심을 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "한 발을 앞으로 두고 한 손으로 지붕선을 가리켜요. 손끝 위에 도심을 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Seoul Beyond the Roof Tiles",
+              "summary": "Place one foot forward and point toward the roofline. Leave room above your fingertips for the skyline.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place one foot forward and point toward the roofline. Leave room above your fingertips for the skyline."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-alley-solo-hanok-porch-seat",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 239,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/hanok-alley-solo-hanok-porch-seat/v1/preview.webp",
+          "thumbnailPath": "templates/hanok-alley-solo-hanok-porch-seat/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-alley-solo-hanok-porch-seat/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.130556,
+                "top": 0.225,
+                "right": 0.740741,
+                "bottom": 0.827604
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "마루 끝에 걸터앉아",
+              "summary": "마루 끝에 걸터앉아 한 발을 바닥에 두고, 손으로 몸을 가볍게 받쳐요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "마루 끝에 걸터앉아 한 발을 바닥에 두고, 손으로 몸을 가볍게 받쳐요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "On the Edge of the Porch",
+              "summary": "Sit sideways at the porch edge with one foot on the ground and one hand supporting you.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Sit sideways at the porch edge with one foot on the ground and one hand supporting you."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-alley-solo-lattice-shadow",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 240,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/hanok-alley-solo-lattice-shadow/v1/preview.webp",
+          "thumbnailPath": "templates/hanok-alley-solo-lattice-shadow/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-alley-solo-lattice-shadow/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.469444,
+                "top": 0.157292,
+                "right": 0.869444,
+                "bottom": 0.85625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "창살에 떨어진 오후",
+              "summary": "창살 쪽으로 어깨를 틀고, 창가에 가까운 발끝을 빛과 그림자 경계에 둬요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "창살 쪽으로 어깨를 틀고, 창가에 가까운 발끝을 빛과 그림자 경계에 둬요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Afternoon through the Lattice",
+              "summary": "Turn your shoulders toward the lattice and place your near foot at the edge of the light.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Turn your shoulders toward the lattice and place your near foot at the edge of the light."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanok-alley-solo-rainy-stone-lane",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 241,
+      "scenes": [
+        {
+          "key": "hanok-alley",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/hanok-alley-solo-rainy-stone-lane/v1/preview.webp",
+          "thumbnailPath": "templates/hanok-alley-solo-rainy-stone-lane/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/hanok-alley-solo-rainy-stone-lane/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.318519,
+                "top": 0.259896,
+                "right": 0.72963,
+                "bottom": 0.809375
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "비에 젖은 돌담길",
+              "summary": "우산을 한 손으로 들고 돌담에서 약간 떨어져 걸어요. 앞쪽 길을 길게 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "우산을 한 손으로 들고 돌담에서 약간 떨어져 걸어요. 앞쪽 길을 길게 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Rain Along the Stone Wall",
+              "summary": "Hold the umbrella in one hand and walk a little away from the wall, leaving space ahead.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Hold the umbrella in one hand and walk a little away from the wall, leaving space ahead."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-architecture-solo-spiral-rail-glance",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 242,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/stairs-architecture-solo-spiral-rail-glance/v1/preview.webp",
+          "thumbnailPath": "templates/stairs-architecture-solo-spiral-rail-glance/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-architecture-solo-spiral-rail-glance/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.199074,
+                "top": 0.170313,
+                "right": 0.659259,
+                "bottom": 0.708333
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "난간을 따라 돌아보기",
+              "summary": "난간에 한 손을 얹고, 발을 앞뒤로 둔 상태에서 고개를 들어요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "난간에 한 손을 얹고, 발을 앞뒤로 둔 상태에서 고개를 들어요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Looking Back along the Rail",
+              "summary": "Rest one hand on the rail, stagger your feet, and lift your face toward the camera.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Rest one hand on the rail, stagger your feet, and lift your face toward the camera."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-architecture-solo-stair-shadow-step",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 243,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/stairs-architecture-solo-stair-shadow-step/v1/preview.webp",
+          "thumbnailPath": "templates/stairs-architecture-solo-stair-shadow-step/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-architecture-solo-stair-shadow-step/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.02963,
+                "top": 0.088542,
+                "right": 0.762963,
+                "bottom": 0.866667
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "그림자를 밟는 한 걸음",
+              "summary": "앞발을 한 계단 위에 올리고 뒤꿈치를 살짝 들어, 오르는 순간을 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "앞발을 한 계단 위에 올리고 뒤꿈치를 살짝 들어, 오르는 순간을 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Step through the Shadows",
+              "summary": "Plant your front foot one step higher and lift your rear heel to catch the movement.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Plant your front foot one step higher and lift your rear heel to catch the movement."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-architecture-solo-landing-descent",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 244,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/stairs-architecture-solo-landing-descent/v1/preview.webp",
+          "thumbnailPath": "templates/stairs-architecture-solo-landing-descent/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-architecture-solo-landing-descent/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.277778,
+                "top": 0.235417,
+                "right": 0.697222,
+                "bottom": 0.819792
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "층계참에서 내려오는 순간",
+              "summary": "한 발을 아래 계단에 내리고 시선을 발끝 쪽으로 낮춰요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "한 발을 아래 계단에 내리고 시선을 발끝 쪽으로 낮춰요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Step Down from the Landing",
+              "summary": "Place one foot on a lower step and look down toward it.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Place one foot on a lower step and look down toward it."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs-architecture-solo-window-bay-lean",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 245,
+      "scenes": [
+        {
+          "key": "stairs-architecture",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/stairs-architecture-solo-window-bay-lean/v1/preview.webp",
+          "thumbnailPath": "templates/stairs-architecture-solo-window-bay-lean/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/stairs-architecture-solo-window-bay-lean/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.219444,
+                "top": 0.255729,
+                "right": 0.701852,
+                "bottom": 0.88125
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "창틀에 기대는 발끝",
+              "summary": "한 손을 창틀에 대고 발목을 가볍게 교차한 뒤, 창밖을 바라봐요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "한 손을 창틀에 대고 발목을 가볍게 교차한 뒤, 창밖을 바라봐요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Leaning in the Window Bay",
+              "summary": "Touch the window jamb with one hand, cross your ankles lightly, and look outside.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Touch the window jamb with one hand, cross your ankles lightly, and look outside."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-solo-towering-bookshelves",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 246,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/library-solo-towering-bookshelves/v1/preview.webp",
+          "thumbnailPath": "templates/library-solo-towering-bookshelves/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-solo-towering-bookshelves/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.277778,
+                "top": 0.515625,
+                "right": 0.473148,
+                "bottom": 0.919271
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "책장이 하늘처럼",
+              "summary": "책장 한쪽에서 몸을 비스듬히 틀어 위를 바라봐요. 카메라를 낮춰 서가의 높이를 살려요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "책장 한쪽에서 몸을 비스듬히 틀어 위를 바라봐요. 카메라를 낮춰 서가의 높이를 살려요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Bookshelves to the Sky",
+              "summary": "Angle your body beside the shelves and look up. Shoot from low to emphasize their height.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Angle your body beside the shelves and look up. Shoot from low to emphasize their height."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-solo-turning-a-page",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 247,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/library-solo-turning-a-page/v1/preview.webp",
+          "thumbnailPath": "templates/library-solo-turning-a-page/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-solo-turning-a-page/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0,
+                "top": 0.055729,
+                "right": 1,
+                "bottom": 0.921354
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "한 페이지의 빛",
+              "summary": "책 쪽으로 고개를 낮추고 한 손으로 페이지를 넘겨요. 얼굴과 손이 한 화면에 들어오게 해요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "책 쪽으로 고개를 낮추고 한 손으로 페이지를 넘겨요. 얼굴과 손이 한 화면에 들어오게 해요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Light on a Page",
+              "summary": "Lower your head toward the book and turn a page with one hand. Keep the face and hand in the frame.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Lower your head toward the book and turn a page with one hand. Keep the face and hand in the frame."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-solo-shelf-corner-reader",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 248,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/library-solo-shelf-corner-reader/v1/preview.webp",
+          "thumbnailPath": "templates/library-solo-shelf-corner-reader/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-solo-shelf-corner-reader/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.311111,
+                "top": 0.160417,
+                "right": 0.738889,
+                "bottom": 0.941146
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "서가 모퉁이의 독서",
+              "summary": "발목을 가볍게 교차한 채 서서, 책을 가슴 앞에 들고 시선을 페이지에 둬요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "발목을 가볍게 교차한 채 서서, 책을 가슴 앞에 들고 시선을 페이지에 둬요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Reading at the Corner Shelf",
+              "summary": "Cross your ankles lightly while standing, hold the book at chest height, and look at the page.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Cross your ankles lightly while standing, hold the book at chest height, and look at the page."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-solo-aisle-from-above",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 249,
+      "scenes": [
+        {
+          "key": "library",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/library-solo-aisle-from-above/v1/preview.webp",
+          "thumbnailPath": "templates/library-solo-aisle-from-above/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/library-solo-aisle-from-above/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.366667,
+                "top": 0.419792,
+                "right": 0.562963,
+                "bottom": 0.749479
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "반 층 아래의 책장",
+              "summary": "낮은 서가 사이에서 책을 들고 앞으로 걸어요. 위층에서 머리와 발끝이 보이게 찍어요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "낮은 서가 사이에서 책을 들고 앞으로 걸어요. 위층에서 머리와 발끝이 보이게 찍어요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Library Aisle from Above",
+              "summary": "Walk between the low shelves holding a book. From above, keep the head and feet in view.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Walk between the low shelves holding a book. From above, keep the head and feet in view."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-solo-mirror-edge",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 250,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/museum-solo-mirror-edge/v1/preview.webp",
+          "thumbnailPath": "templates/museum-solo-mirror-edge/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-solo-mirror-edge/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.124074,
+                "top": 0.242188,
+                "right": 0.947222,
+                "bottom": 1
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "거울 끝 한 사람",
+              "summary": "거울 가장자리에서 손을 살짝 들어, 인물 한 명과 손의 작은 반사만 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "거울 가장자리에서 손을 살짝 들어, 인물 한 명과 손의 작은 반사만 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "One Person at the Mirror Edge",
+              "summary": "Lift one hand beside the mirror. Frame the person and only a small reflection of the hand.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Lift one hand beside the mirror. Frame the person and only a small reflection of the hand."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-solo-gallery-color-stride",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 251,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/museum-solo-gallery-color-stride/v1/preview.webp",
+          "thumbnailPath": "templates/museum-solo-gallery-color-stride/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-solo-gallery-color-stride/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.050926,
+                "top": 0.135417,
+                "right": 0.874074,
+                "bottom": 0.908854
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "색면을 가르는 옆모습",
+              "summary": "옆모습에서 앞발과 뒷발이 벌어지는 순간을 잡고, 팔은 몸에서 살짝 떼요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "옆모습에서 앞발과 뒷발이 벌어지는 순간을 잡고, 팔은 몸에서 살짝 떼요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Profile across a Field of Color",
+              "summary": "Shoot from the side as the feet separate mid-stride and the arms swing away from the body.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Shoot from the side as the feet separate mid-stride and the arms swing away from the body."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-solo-under-the-artwork",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 252,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/museum-solo-under-the-artwork/v1/preview.webp",
+          "thumbnailPath": "templates/museum-solo-under-the-artwork/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-solo-under-the-artwork/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.358333,
+                "top": 0.680729,
+                "right": 0.490741,
+                "bottom": 0.934375
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "작품 아래 시선",
+              "summary": "작품 아래에서 한쪽 발을 앞에 두고 턱을 들어, 시선이 작품으로 이어지게 해요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "작품 아래에서 한쪽 발을 앞에 두고 턱을 들어, 시선이 작품으로 이어지게 해요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Looking Up at the Artwork",
+              "summary": "Put one foot ahead and raise your chin, so your gaze leads up into the artwork.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Put one foot ahead and raise your chin, so your gaze leads up into the artwork."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "museum-solo-artwork-chin-tilt",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 253,
+      "scenes": [
+        {
+          "key": "museum",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/museum-solo-artwork-chin-tilt/v1/preview.webp",
+          "thumbnailPath": "templates/museum-solo-artwork-chin-tilt/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/museum-solo-artwork-chin-tilt/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.052778,
+                "top": 0.319792,
+                "right": 0.409259,
+                "bottom": 0.815625
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "작품 앞에서 고개를 기울여",
+              "summary": "발을 앞뒤로 두고 손끝을 턱에 대요. 옆에서 인물과 작품 사이 여백을 담아요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "발을 앞뒤로 두고 손끝을 턱에 대요. 옆에서 인물과 작품 사이 여백을 담아요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "A Closer Look at the Artwork",
+              "summary": "Stagger your feet and rest your fingertips lightly at your chin. Leave room between the person and artwork.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Stagger your feet and rest your fingertips lightly at your chin. Leave room between the person and artwork."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-solo-leaf-and-glass-roof",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 254,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 7
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/greenhouse-solo-leaf-and-glass-roof/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-solo-leaf-and-glass-roof/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-solo-leaf-and-glass-roof/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.207407,
+                "top": 0.239583,
+                "right": 0.564815,
+                "bottom": 0.931771
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "잎에서 지붕까지",
+              "summary": "고개를 들어 유리 지붕을 보고 한 손을 가슴 가까이 둬요. 아래에서 올려다보며 지붕을 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "고개를 들어 유리 지붕을 보고 한 손을 가슴 가까이 둬요. 아래에서 올려다보며 지붕을 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "From Leaf to Glass Roof",
+              "summary": "Look up toward the roof with one hand near your chest. Shoot from low enough to retain the glass ceiling.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Look up toward the roof with one hand near your chest. Shoot from low enough to retain the glass ceiling."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-solo-conservatory-pool-crouch",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 255,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 8
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/greenhouse-solo-conservatory-pool-crouch/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-solo-conservatory-pool-crouch/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-solo-conservatory-pool-crouch/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.450926,
+                "top": 0.322917,
+                "right": 1,
+                "bottom": 0.754167
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "온실 수면 옆에 낮게 앉기",
+              "summary": "마른 통로에서 한쪽 무릎을 굽히고 그 위에 팔을 올려 수면 쪽을 봐요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "마른 통로에서 한쪽 무릎을 굽히고 그 위에 팔을 올려 수면 쪽을 봐요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "By the Conservatory Pool",
+              "summary": "On dry ground, bend one knee, rest your forearm on it, and look toward the reflection.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "On dry ground, bend one knee, rest your forearm on it, and look toward the reflection."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-solo-greenhouse-droplets",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 256,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 9
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/greenhouse-solo-greenhouse-droplets/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-solo-greenhouse-droplets/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-solo-greenhouse-droplets/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.02963,
+                "top": 0.189063,
+                "right": 0.999074,
+                "bottom": 0.999479
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "물방울 너머의 초록",
+              "summary": "얼굴을 옆으로 돌려 식물 가까이에 손을 올려요. 투명한 유리 부분에 얼굴을 맞춰요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "얼굴을 옆으로 돌려 식물 가까이에 손을 올려요. 투명한 유리 부분에 얼굴을 맞춰요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "Green through the Droplets",
+              "summary": "Turn your face to the side and lift a hand near the plant. Frame the face through a clear patch of glass.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Turn your face to the side and lift a hand near the plant. Frame the face through a clear patch of glass."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-solo-leaf-shadow-light",
+      "peopleCount": 1,
+      "supportedAspectRatios": [
+        "9:16"
+      ],
+      "sortOrder": 257,
+      "scenes": [
+        {
+          "key": "greenhouse",
+          "sortOrder": 10
+        }
+      ],
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "previewPath": "templates/greenhouse-solo-leaf-shadow-light/v1/preview.webp",
+          "thumbnailPath": "templates/greenhouse-solo-leaf-shadow-light/v1/thumbnail.webp",
+          "guide": {
+            "type": "RASTER_OVERLAY",
+            "assetPath": "templates/greenhouse-solo-leaf-shadow-light/v1/guide.png",
+            "config": {
+              "coordinateSpace": "NORMALIZED",
+              "referenceWidth": 1080,
+              "referenceHeight": 1920,
+              "targetSubjectBox": {
+                "left": 0.255556,
+                "top": 0.192708,
+                "right": 0.665741,
+                "bottom": 0.929167
+              },
+              "safeArea": {
+                "left": 0,
+                "top": 0,
+                "right": 1,
+                "bottom": 1
+              }
+            }
+          },
+          "publishedAt": "2026-12-04T00:00:00+09:00",
+          "localizations": {
+            "ko-KR": {
+              "title": "잎 그림자가 닿는 자리",
+              "summary": "발목을 자연스럽게 교차하고 얼굴을 빛 쪽으로 들어, 인물 옆에 잎 그림자를 남겨요.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "발목을 자연스럽게 교차하고 얼굴을 빛 쪽으로 들어, 인물 옆에 잎 그림자를 남겨요."
+                }
+              ]
+            },
+            "en-US": {
+              "title": "At the Edge of the Leaf Shadows",
+              "summary": "Cross your ankles naturally and lift your face toward the light, leaving the leaf shadows beside you.",
+              "instructions": [
+                {
+                  "order": 1,
+                  "text": "Cross your ankles naturally and lift your face toward the light, leaving the leaf shadows beside you."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

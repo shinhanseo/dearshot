@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { describe, it } from "node:test";
+import sharp from "sharp";
 import {
   catalogManifestSchema,
   readCatalogManifest,
@@ -52,6 +53,41 @@ describe("catalog manifest", () => {
       assert.equal(version.guide.config.referenceHeight, 1672);
       assert.ok(version.localizations["ko-KR"]);
       assert.ok(version.localizations["en-US"]);
+    }
+  });
+
+  it("publishes four localized solo portraits with matching raster assets for each scene", async () => {
+    const manifest = await readCatalogManifest(path.join(catalogRoot, "solo-portraits-v1.json"));
+    const assetRoot = path.join(catalogRoot, "assets");
+    await validateCatalogAssets(manifest, assetRoot);
+    assert.equal(manifest.scenes.length, 10);
+    assert.equal(manifest.templates.length, 40);
+    for (const scene of manifest.scenes) {
+      assert.equal(manifest.templates.filter((template) =>
+        template.scenes.some((reference) => reference.key === scene.key)
+      ).length, 4);
+    }
+    for (const template of manifest.templates) {
+      assert.equal(template.peopleCount, 1);
+      assert.equal(template.scenes.length, 1);
+      assert.deepEqual(template.supportedAspectRatios, ["9:16"]);
+      const version = template.versions[0];
+      assert.equal(version.guide.type, "RASTER_OVERLAY");
+      assert.ok(version.guide.config.targetSubjectBox);
+      const { referenceWidth, referenceHeight } = version.guide.config;
+      assert.deepEqual([referenceWidth, referenceHeight], [1080, 1920]);
+      const [preview, guide] = await Promise.all([
+        sharp(path.join(assetRoot, version.previewPath)).metadata(),
+        sharp(path.join(assetRoot, version.guide.assetPath)).metadata(),
+      ]);
+      assert.deepEqual([preview.width, preview.height], [referenceWidth, referenceHeight]);
+      assert.deepEqual([guide.width, guide.height], [referenceWidth, referenceHeight]);
+      assert.equal(guide.format, "png");
+      assert.equal(guide.hasAlpha, true);
+      for (const locale of ["ko-KR", "en-US"]) {
+        assert.ok(version.localizations[locale].summary);
+        assert.ok(version.localizations[locale].instructions[0].text);
+      }
     }
   });
 
