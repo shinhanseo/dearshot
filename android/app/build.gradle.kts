@@ -142,5 +142,7 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.onnxruntime.android)
+    implementation(libs.amplitude.analytics)
 }
 
+g
